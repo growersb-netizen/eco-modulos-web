@@ -10,7 +10,7 @@ export const revalidate = 0
 
 export const metadata: Metadata = {
   title: 'Financiación Directa Sin Banco | EcoFiver',
-  description: 'Vivienda modular, piscina o patio completo en cuotas, sin banco ni garante. Piscinas con cuota fija hasta 36 meses, viviendas hasta 120 cuotas y combos pileta + quincho + muebles en 12, 18 o 24 cuotas. Evaluación por videollamada. Todo el país.',
+  description: 'Piscinas de fibra de 24 a 120 cuotas, viviendas Wood Frame llave en mano en 60 o 120 cuotas y combos pileta + quincho + muebles en 12, 18 o 24 cuotas. Financiación propia, sin banco ni garante, con evaluación por videollamada. Piscinas también en 6 cuotas sin interés con tarjeta. Todo el país.',
   keywords: [
     'financiación sin banco vivienda modular',
     'piscina en cuotas sin banco argentina',
@@ -29,37 +29,39 @@ export const metadata: Metadata = {
 }
 
 const FAQ = [
-  { q: '¿Qué se requiere para acceder a la financiación?', r: 'Una videollamada de Admisión por WhatsApp: repasamos lo que hablaste con tu asesor, verificamos tu identidad con tu DNI y revisamos tu perfil crediticio. Admisión te confirma si podés acceder al plan. No pedimos garante ni pasamos por un banco, y no pedimos fotos de documentos por chat.' },
-  { q: '¿Las cuotas son fijas o se ajustan?', r: 'Las piscinas tienen cuota 100% fija en pesos desde el primer día: el valor que firmás es el que pagás durante todo el plan. Las viviendas se ajustan por índice ICC (el índice oficial de la construcción), no por dólar ni inflación general — lo que protege el valor de tu inversión.' },
-  { q: '¿Hay descuento por pago contado?', r: 'Sí. Cada modelo tiene su precio de contado, que refleja un descuento sobre el precio de lista. Lo ves en el catálogo junto a cada producto.' },
-  { q: '¿Puedo adelantar la entrega de mi piscina?', r: 'Sí. La entrega estándar de una piscina financiada es al completar el 50% del plan (cuota 18 en plan de 36). Podés adelantarla desde cuota 3 integrando ese 50% antes. Seguís pagando el saldo restante mensualmente.' },
-  { q: '¿Cuándo se entrega mi piscina o vivienda?', r: 'Piscinas financiadas: entrega al completar el 50% del plan (cuota 18 en plan 36); adelanto posible desde cuota 3 integrando ese 50%. Viviendas WoodFrame: fecha fija desde la firma — cuota 12 (PLAN12PASOS, 36–60 cuotas), cuota 18 (PLAN18PASOS, 60–108 cuotas), cuota 24 (PLAN24PASOS, 120 cuotas). Módulos habitacionales ECO y PREMIUM: contado, instalación en el día.' },
-  { q: '¿El flete y la instalación están incluidos?', r: 'Se calculan aparte según la distancia desde nuestra fábrica en Zárate y se pueden sumar al plan financiado. Nuestro equipo arma el presupuesto completo antes de confirmar.' },
+  { q: '¿Qué formas de pago tienen para las piscinas?', r: 'Tres: contado, que pagás el día de la instalación en tu domicilio, sin seña ni anticipo; tarjeta de crédito en 6 cuotas sin interés sobre el precio de lista, con el traslado aparte; o financiación propia de fábrica de 24 a 120 cuotas, sin banco, con evaluación de Admisión por videollamada.' },
+  { q: '¿Qué se requiere para acceder a la financiación propia?', r: 'Una videollamada de Admisión por WhatsApp: repasamos lo que hablaste con tu asesor, verificamos tu identidad con tu DNI y revisamos tu perfil crediticio. Admisión te confirma si podés acceder al plan. No pedimos garante ni pasamos por un banco, y no pedimos fotos de documentos por chat.' },
+  { q: '¿Las cuotas son fijas o se ajustan?', r: 'La financiación propia de piscinas y de viviendas Wood Frame es sin interés, con ajuste por ICC (el índice oficial del costo de la construcción): la cuota que te informamos es la inicial de referencia y se actualiza con ese índice, nunca por dólar. En los combos pileta + quincho + muebles, el plan de 12 cuotas es fijo y los de 18 y 24 se ajustan por el índice de la construcción (CAC). Las 6 cuotas con tarjeta no llevan ajuste.' },
+  { q: '¿Cuánto es el ingreso para empezar?', r: 'En la financiación propia de piscinas y viviendas Wood Frame el ingreso equivale a 2 cuotas del plan que elegís y se paga al inicio. En los combos, pagás 2 cuotas al firmar.' },
+  { q: '¿Cuándo recibo mi piscina financiada?', r: 'Desde la cuota 3 podés pedir la entrega. El plazo y las condiciones de tu caso te los confirma Admisión en la videollamada, según tu plan.' },
+  { q: '¿Cuándo recibo mi vivienda Wood Frame?', r: 'La entrega es desde los 6 meses. El plazo exacto depende del plan y de los metros cuadrados, y te lo precisa Admisión en la videollamada.' },
+  { q: '¿El traslado y la instalación están incluidos?', r: 'En la financiación propia de piscinas y de viviendas Wood Frame, sí: el traslado y la instalación están incluidos en el valor, y en Wood Frame también la platea de fundación. De contado y con tarjeta, el traslado se calcula aparte según la distancia desde nuestra planta en Zárate.' },
+  { q: '¿Se pueden financiar los módulos habitacionales?', r: 'No. Los módulos NCE de 6, 12 y 18 m² se venden de contado, con pago el día de la instalación. Si buscás una vivienda en cuotas, la opción es la línea Wood Frame llave en mano de 36, 45 o 60 m².' },
   { q: '¿Cómo funcionan los combos pileta + quincho + muebles?', r: 'Son los combos EcoFiver × Nueva Tierra: 12 cuotas fijas, o 18 y 24 cuotas con ajuste mensual por el índice de la construcción (CAC), sin tarjeta y sin banco. El quincho y los muebles llegan en la cuota 4 (en 24 cuotas, en la 5) y la pileta al llegar a la mitad del precio combo. Mirá los precios en la página de combos.' },
 ]
 
 const PLANES = [
   {
     nombre: 'Plan Piscinas',
-    cuotas: 'hasta 36',
-    desc: (
-      <>
-        Cuota <strong>100% fija en pesos</strong> desde el día 1. El valor que firmás es el que pagás hasta el último mes — <strong>sin ajustes, sin sorpresas</strong>, sin inflación. Para los que quieren certeza total.
-      </>
-    ),
-    icono: '🏊',
-    beneficios: ['Cuota fija — sin ajustes de ningún tipo', 'Evaluación por videollamada de Admisión', 'Entrega en cuota 18 · adelanto desde cuota 3'],
-  },
-  {
-    nombre: 'Plan Viviendas',
     cuotas: '24 a 120',
     desc: (
       <>
-        Para quienes buscan su <strong>espacio propio</strong> sin depender del banco ni de un garante. <strong>Desde 24 hasta 120 cuotas</strong>, ajustadas por ICC — el índice que acompaña el valor real de la construcción.
+        Financiación <strong>propia de fábrica</strong>, sin banco ni garante. <strong>Sin interés, con ajuste por ICC</strong>. Ingresás con 2 cuotas y el <strong>traslado y la instalación van incluidos</strong>. ¿Preferís tarjeta? <strong>6 cuotas sin interés</strong> sobre el precio de lista.
+      </>
+    ),
+    icono: '🏊',
+    beneficios: ['Planes de 24 a 120 cuotas', 'Traslado e instalación incluidos', 'Podés pedir la entrega desde la cuota 3'],
+  },
+  {
+    nombre: 'Plan Viviendas Wood Frame',
+    cuotas: '60 o 120',
+    desc: (
+      <>
+        Tu <strong>vivienda llave en mano</strong> de 36, 45 o 60 m², sin depender del banco ni de un garante. <strong>Sin interés, con ajuste por ICC</strong> — el índice que acompaña el valor real de la construcción.
       </>
     ),
     icono: '🏡',
-    beneficios: ['Desde 36 hasta 120 cuotas', 'Cuota ajustada por ICC, no por dólar', 'Entrega en cuota 12, 18 o 24 según el plan'],
+    beneficios: ['36, 45 o 60 m² llave en mano', 'Traslado, instalación y platea de fundación incluidos', 'Entrega desde los 6 meses'],
     badge: 'Más elegido',
   },
   {
@@ -150,7 +152,7 @@ export default async function FinanciacionPage() {
 
           {/* Pain/solución — texto con énfasis */}
           <p className="text-white/80 text-lg max-w-2xl mx-auto mb-3 leading-relaxed">
-            ¿El banco te rechazó? ¿No tenés garante o recibo de sueldo? <strong className="text-white">No importa.</strong>
+            ¿El banco te rechazó? ¿No tenés garante o recibo de sueldo? <strong className="text-white">Lo evaluamos nosotros.</strong>
           </p>
           <p className="text-white/70 text-base max-w-xl mx-auto mb-10 leading-relaxed">
             Financiamos nosotros — directo desde la fábrica. <strong className="text-white">Sin banco y sin garante.</strong> Una <strong className="text-white">videollamada de Admisión</strong> y sabés si podés acceder.
@@ -176,7 +178,7 @@ export default async function FinanciacionPage() {
           <div className="flex flex-wrap justify-center gap-6 lg:gap-12">
             {[
               { icon: Shield, text: 'Sin banco ni garante' },
-              { icon: CheckCircle, text: 'Sin tarjeta de crédito' },
+              { icon: CheckCircle, text: 'Traslado e instalación incluidos' },
               { icon: Clock, text: 'Evaluación por videollamada' },
               { icon: CheckCircle, text: 'Garantía de fábrica 10 años' },
             ].map(({ icon: Icon, text }) => (
@@ -217,13 +219,13 @@ export default async function FinanciacionPage() {
 
       {/* ─── Qué se puede financiar ────────────── */}
       <section className="py-14 max-w-5xl mx-auto px-4">
-        <SectionTitle titulo="¿Qué se puede financiar?" subtitulo="Vivienda, piscina, quincho o el combo completo — todo con financiación directa, sin banco, en un solo plan." />
+        <SectionTitle titulo="¿Qué se puede financiar?" subtitulo="Piscina, vivienda Wood Frame o el combo completo con pileta, quincho y muebles — con financiación directa de fábrica, sin banco." />
         <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {[
-            { icono: '🏡', titulo: 'Viviendas modulares', detalle: 'Desde 24 m². Estructura, instalaciones y terminaciones completas. Hasta 120 cuotas ajustadas por ICC.' },
-            { icono: '🔥', titulo: 'Quinchos y espacios sociales', detalle: 'Habitable desde el primer día. Ideal para ampliar tu propiedad. Hasta 120 cuotas.' },
-            { icono: '🏊', titulo: 'Piscinas de fibra', detalle: 'Cuota 100% fija en pesos, hasta 36 cuotas. Entrega en cuota 18; adelanto desde cuota 3 completando el 50%.' },
-            { icono: '🔗', titulo: 'Combo vivienda + piscina', detalle: 'Todo en una sola cuota. Un solo plan, una sola entrega, llave en mano.' },
+            { icono: '🏊', titulo: 'Piscinas de fibra', detalle: 'Los 16 modelos, de 24 a 120 cuotas sin interés con ajuste por ICC. Traslado e instalación incluidos. Podés pedir la entrega desde la cuota 3.' },
+            { icono: '🏡', titulo: 'Viviendas Wood Frame', detalle: 'Llave en mano de 36, 45 o 60 m², en 60 o 120 cuotas con ajuste por ICC. Traslado, instalación y platea incluidos. Entrega desde los 6 meses.' },
+            { icono: '🔗', titulo: 'Combos pileta + quincho + muebles', detalle: 'Ombú, Tala y Algarrobo: 12 cuotas fijas, o 18 y 24 con ajuste CAC. Quincho y muebles en la cuota 4, pileta con la mitad pagada.' },
+            { icono: '💳', titulo: 'Piscinas con tarjeta', detalle: '6 cuotas sin interés sobre el precio de lista de la piscina. El traslado se suma aparte. Sin evaluación de Admisión.' },
           ].map(({ icono, titulo, detalle }) => (
             <div key={titulo} className="card-emboss shadow-3d p-5 flex flex-col gap-3">
               <span className="text-3xl">{icono}</span>
@@ -296,7 +298,7 @@ export default async function FinanciacionPage() {
       {/* ─── Simulador ─────────────────────────── */}
       <section className="py-16 bg-eco-bg-card border-b border-eco-border">
         <div className="max-w-4xl mx-auto px-4">
-          <SectionTitle titulo="Calculá tu cuota" subtitulo="Ingresá el producto y el plazo. Al toque ves cuánto pagás por mes — sin compromiso ni datos personales." />
+          <SectionTitle titulo="Calculá tu cuota" subtitulo="Elegí piscina o vivienda Wood Frame y el plazo. Al toque ves tu cuota inicial — sin compromiso ni datos personales." />
           <div className="mt-10"><LoanSimulator /></div>
         </div>
       </section>
@@ -319,12 +321,12 @@ export default async function FinanciacionPage() {
             {
               icono: '🔒',
               titulo: 'Cuota protegida',
-              desc: 'Piscinas: cuota 100% fija desde que firmás hasta el último mes. Viviendas: ajuste por índice de la construcción. Combos: 12 cuotas fijas, 18 y 24 con ajuste CAC — nunca por dólar ni inflación general.',
+              desc: 'Piscinas y viviendas Wood Frame: sin interés, con ajuste por ICC, el índice oficial del costo de la construcción. Combos: 12 cuotas fijas, 18 y 24 con ajuste CAC. Nunca por dólar.',
             },
             {
               icono: '🚀',
-              titulo: 'Entrega anticipada disponible',
-              desc: 'Piscinas: la entrega estándar es en cuota 18 (50% del plan). Podés adelantarla desde cuota 3 completando ese 50% antes. Viviendas WoodFrame: fecha fija en cuota 12, 18 o 24 según el plan elegido.',
+              titulo: 'Entrega por etapas',
+              desc: 'Piscinas: desde la cuota 3 podés pedir la entrega; Admisión te confirma las condiciones de tu caso. Viviendas Wood Frame: entrega desde los 6 meses, según el plan y los metros. Combos: quincho y muebles en la cuota 4.',
             },
             {
               icono: '🏭',
@@ -365,7 +367,7 @@ export default async function FinanciacionPage() {
         <div className="light-orb orb-gold absolute" style={{ width: '320px', height: '320px', bottom: '-60px', right: '-40px', animationDelay: '2s' }} />
         <div className="relative z-10 max-w-3xl mx-auto px-4 text-center">
           <h2 className="text-4xl sm:text-5xl font-extrabold text-white mb-4 uppercase text-3d" style={{ fontFamily: 'var(--font-display)' }}>
-            El único requisito<br />es querer empezar.
+            Tu plan empieza<br />con una charla.
           </h2>
           <p className="text-white/60 mb-3 text-lg">
             Sin banco y sin garante. Una videollamada y sabés si podés acceder.

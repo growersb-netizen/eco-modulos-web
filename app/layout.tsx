@@ -127,8 +127,8 @@ const jsonLd = {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Product',
-          name: 'Módulos Habitacionales Wood Frame',
-          description: 'Viviendas modulares prefabricadas de 6 a 72 m² con tecnología Wood Frame',
+          name: 'Módulos habitacionales y viviendas Wood Frame',
+          description: 'Módulos habitacionales de 6, 12 y 18 m² de contado y viviendas Wood Frame llave en mano de 36, 45 y 60 m² financiadas',
           url: 'https://ecomodulosypiscinas.com.ar/modulos',
         },
       },

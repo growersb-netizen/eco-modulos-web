@@ -42,11 +42,11 @@ const SLIDES: Slide[] = [
   {
     id: 'financiacion',
     badge: '💳 FINANCIACIÓN PROPIA',
-    titulo: 'MÓDULOS Y PISCINAS EN HASTA 120 CUOTAS',
-    subtitulo: 'Sin banco ni garante. Cuota fija en pesos para piscinas. Módulos ajustados por ICC. Aprobación en el día.',
+    titulo: 'PISCINAS Y VIVIENDAS EN HASTA 120 CUOTAS',
+    subtitulo: 'Sin banco ni garante. Piscinas de 24 a 120 cuotas y viviendas Wood Frame en 60 o 120, sin interés con ajuste por ICC. Evaluación por videollamada de Admisión.',
     imagen: '/hero-financiacion.jpg',
     cta1: { label: 'Simular cuota', href: '/financiacion', icon: <ArrowRight className="w-5 h-5" /> },
-    cta2: { label: 'Consultar por WhatsApp', href: WA + encodeURIComponent('Hola, quiero consultar sobre financiación de módulos o piscinas'), icon: <MessageCircle className="w-5 h-5" /> },
+    cta2: { label: 'Consultar por WhatsApp', href: WA + encodeURIComponent('Hola, quiero consultar sobre financiación de piscinas o viviendas'), icon: <MessageCircle className="w-5 h-5" /> },
     acento: 'blue',
   },
 ]

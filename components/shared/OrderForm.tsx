@@ -16,10 +16,15 @@ interface Props {
   }
 }
 
-const FORMA_PAGO = [
-  { value: 'efectivo',               label: 'Efectivo el día de la instalación, en el domicilio' },
-  { value: 'transferencia',          label: 'Transferencia bancaria (el día de la instalación)' },
-  { value: 'consultar_financiacion', label: 'Quiero consultar financiación en cuotas' },
+const FORMA_PAGO_BASE = [
+  { value: 'efectivo',      label: 'Efectivo el día de la instalación, en el domicilio' },
+  { value: 'transferencia', label: 'Transferencia bancaria (el día de la instalación)' },
+]
+// Solo piscinas: los módulos se venden de contado.
+const FORMA_PAGO_PISCINA = [
+  ...FORMA_PAGO_BASE,
+  { value: 'tarjeta',                label: 'Tarjeta de crédito: 6 cuotas sin interés sobre el precio de lista (traslado aparte)' },
+  { value: 'consultar_financiacion', label: 'Quiero consultar la financiación propia de 24 a 120 cuotas' },
 ]
 
 /** Devuelve los próximos N días hábiles (lun-sáb) a partir de mañana */
@@ -215,7 +220,7 @@ export default function OrderForm({ producto }: Props) {
       <div>
         <h3 className="text-sm font-bold text-eco-text mb-4 uppercase tracking-wider">Forma de pago</h3>
         <div className="space-y-2">
-          {FORMA_PAGO.map(({ value, label }) => (
+          {(producto.tipo === 'PISCINA' ? FORMA_PAGO_PISCINA : FORMA_PAGO_BASE).map(({ value, label }) => (
             <label
               key={value}
               className={`flex items-center gap-3 p-4 rounded-xl border cursor-pointer transition-all ${
@@ -238,20 +243,10 @@ export default function OrderForm({ producto }: Props) {
         </div>
       </div>
 
-      {/* Seña opcional */}
+      {/* Sin seña: igual que los asesores, de contado se paga al terminar la instalación */}
       <div className="bg-eco-bg-surface border border-eco-border rounded-xl p-5">
-        <label className="flex items-start gap-3 cursor-pointer">
-          <input
-            type="checkbox"
-            checked={form.dejaSeña}
-            onChange={e => set('dejaSeña', e.target.checked)}
-            className="mt-1 accent-eco-teal w-4 h-4"
-          />
-          <div>
-            <p className="text-sm font-semibold text-eco-text">Quiero dejar una seña para asegurar mi fecha <span className="text-eco-text-muted font-normal">(opcional)</span></p>
-            <p className="text-xs text-eco-text-muted mt-1">El pago de la seña se realiza por MercadoPago. Un asesor te enviará el link de pago por WhatsApp.</p>
-          </div>
-        </label>
+        <p className="text-sm font-semibold text-eco-text">No te pedimos seña ni anticipo</p>
+        <p className="text-xs text-eco-text-muted mt-1">Pagás el día de la instalación, en tu domicilio, cuando el equipo termina. La fecha exacta te la confirma logística al coordinar la entrega.</p>
       </div>
 
       {/* Notas */}

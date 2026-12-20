@@ -222,7 +222,7 @@ export default function HomepageCarousel({ piscinas, modulos }: Props) {
         {modulos.length > 0 && (
           <div>
             <div className="px-4 flex items-center justify-between mb-3">
-              <p className="text-xs font-bold uppercase tracking-widest text-eco-text-muted">🏠 Módulos Wood Frame</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-eco-text-muted">🏠 Módulos habitacionales</p>
               <Link href="/modulos" className="text-xs font-semibold text-eco-green hover:underline">
                 Ver todos →
               </Link>

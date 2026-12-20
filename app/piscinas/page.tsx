@@ -78,7 +78,7 @@ const COMPARATIVA = [
 
 const FAQ = [
   { q: '¿Cuánto tarda la instalación?', r: 'La instalación de una piscina de fibra se realiza en el día. Stock disponible para coordinar fecha inmediata.' },
-  { q: '¿Cuándo y cómo pago?', r: 'El pago total se realiza el día de la instalación, en el domicilio, en efectivo o transferencia. La seña de reserva se abona por MercadoPago (un asesor te envía el link por WhatsApp).' },
+  { q: '¿Cuándo y cómo pago?', r: 'De contado pagás el total el día de la instalación, en tu domicilio, en efectivo o transferencia: no te pedimos seña ni anticipo. Con tarjeta de crédito, 6 cuotas sin interés sobre el precio de lista, con el traslado aparte. Y si preferís un plan largo, financiación propia de fábrica de 24 a 120 cuotas, sin banco, con evaluación de Admisión por videollamada.' },
   { q: '¿La Miniportante necesita excavación?', r: 'No. La Miniportante es autoportante: se apoya sobre el suelo nivelado. Sin excavación ni obra civil.' },
   { q: '¿Qué garantía tienen?', r: 'Garantía total de 10 años. Cada piscina incluye certificado de calidad premium.' },
   { q: '¿Hacen instalación en todo el país?', r: 'Sí. Logística propia a todo el territorio argentino. El flete se calcula según distancia desde nuestra planta en Zárate, Buenos Aires.' },

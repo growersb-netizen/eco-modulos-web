@@ -290,7 +290,7 @@ export const CIUDADES: Ciudad[] = [
 export type TipoProducto = 'modulo_18' | 'modulo' | 'piscina_grande' | 'piscina'
 
 const TARIFAS: Record<TipoProducto, number> = {
-  modulo_18:    4000,
+  modulo_18:    3000,  // misma tarifa general que usan los asesores para módulos
   modulo:       3000,
   piscina_grande: 5000,
   piscina:      3000,

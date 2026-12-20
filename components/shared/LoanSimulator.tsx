@@ -6,9 +6,13 @@ import { MessageCircle, Calculator, Phone, User, CheckCircle } from 'lucide-reac
 import { trackSimulador } from '@/lib/analytics'
 import { formatPeso as fmt } from '@/lib/utils'
 
-// Piscinas: cuota fija hasta 36 meses. Viviendas/combos: ajustado por ICC, 24-120.
-const CUOTAS_PISCINA = [12, 18, 24, 36]
-const CUOTAS_MODULO = [24, 36, 48, 60, 72, 84, 96, 108, 120]
+// Igual que los asesores: piscinas de 24 a 120 cuotas (cuota = lista / (cuotas + 2)), sin interés con ajuste por ICC.
+// Viviendas Wood Frame: 36, 45 o 60 m² en 60 o 120 cuotas, con la cuota inicial publicada en el CRM.
+// Los módulos NCE (6, 12 y 18 m²) se venden solo de contado: no se simulan.
+const CUOTAS_PISCINA = [24, 36, 48, 60, 72, 84, 96, 108, 120]
+const CUOTAS_WOOD = [60, 120]
+type Tipo = 'piscina' | 'wood'
+type OfertaWF = { m2: number; cuotas: number; cuota: number }
 
 interface Producto {
   id: string
@@ -27,11 +31,11 @@ interface SimuladorResult {
 }
 
 export default function LoanSimulator() {
-  const [modulos, setModulos] = useState<Producto[]>([])
+  const [wood, setWood] = useState<OfertaWF[]>([])
   const [piscinas, setPiscinas] = useState<Producto[]>([])
   const [productoId, setProductoId] = useState('')
-  const [tipo, setTipo] = useState<'modulo' | 'piscina'>('modulo')
-  const [cuotas, setCuotas] = useState(12)
+  const [tipo, setTipo] = useState<Tipo>('piscina')
+  const [cuotas, setCuotas] = useState(60)
   const [result, setResult] = useState<SimuladorResult | null>(null)
   const [loading, setLoading] = useState(false)
 
@@ -44,14 +48,14 @@ export default function LoanSimulator() {
 
   useEffect(() => {
     Promise.all([
-      fetch('/api/modulos').then((r) => r.json()),
+      fetch('/api/wood-frame').then((r) => r.json()),
       fetch('/api/piscinas').then((r) => r.json()),
-    ]).then(([m, p]) => {
-      const modulosArr = Array.isArray(m) ? m : []
-      const piscinasArr = Array.isArray(p) ? p : []
-      setModulos(modulosArr.filter((x: any) => x.activo))
-      setPiscinas(piscinasArr.filter((x: any) => x.activo))
-      if (modulosArr.length > 0) setProductoId(modulosArr[0].id)
+    ]).then(([w, p]) => {
+      const woodArr: OfertaWF[] = Array.isArray(w) ? w : []
+      const piscinasArr = (Array.isArray(p) ? p : []).filter((x: any) => x.activo)
+      setWood(woodArr)
+      setPiscinas(piscinasArr)
+      if (piscinasArr.length > 0) setProductoId(piscinasArr[0].id)
     }).catch(() => {
       // DB not available — simulator stays in empty state
     })
@@ -59,6 +63,12 @@ export default function LoanSimulator() {
 
   const calcular = useCallback(async () => {
     if (!productoId) return
+    if (tipo === 'wood') {
+      const o = wood.find((x) => `wf-${x.m2}` === productoId && x.cuotas === cuotas)
+      setResult(o ? { precioContado: 0, precioLista: 0, coef: 1, total: o.cuota * (cuotas + 2), cuota: o.cuota, label: `${cuotas} cuotas` } : null)
+      if (o) trackSimulador(productoId, cuotas, o.cuota)
+      return
+    }
     setLoading(true)
     try {
       const res = await fetch('/api/simulador', {
@@ -77,17 +87,20 @@ export default function LoanSimulator() {
     } finally {
       setLoading(false)
     }
-  }, [productoId, tipo, cuotas])
+  }, [productoId, tipo, cuotas, wood])
 
   useEffect(() => {
     calcular()
   }, [calcular])
 
   // Derivados de estado
-  const productos = tipo === 'modulo' ? modulos : piscinas
+  const superficiesWood = Array.from(new Set(wood.map((o) => o.m2))).sort((a, b) => a - b)
+  const productosWood: Producto[] = superficiesWood.map((m2) => ({
+    id: `wf-${m2}`, nombre: `Vivienda Wood Frame ${m2} m²`, medida: 'llave en mano', precio_contado: 0,
+  }))
+  const productos = tipo === 'wood' ? productosWood : piscinas
   const productoSeleccionado = productos.find((p) => p.id === productoId)
-  const vendedor = tipo === 'piscina' ? 'hernan' : 'daniel'
-  const cuotasOptions = tipo === 'piscina' ? CUOTAS_PISCINA : CUOTAS_MODULO
+  const cuotasOptions = tipo === 'piscina' ? CUOTAS_PISCINA : CUOTAS_WOOD
 
   async function enviarLead() {
     if (!leadTelefono.trim()) {
@@ -99,7 +112,9 @@ export default function LoanSimulator() {
     setLeadSending(true)
     setLeadError('')
 
-    const notas = `Simulación: ${productoSeleccionado.nombre} — ${cuotas} cuotas de ${fmt(result.cuota)}/mes. Total: ${fmt(result.total)}. Precio contado: ${fmt(result.precioContado)}.`
+    const notas = tipo === 'wood'
+      ? `Simulación: ${productoSeleccionado.nombre} — ${cuotas} cuotas, cuota inicial ${fmt(result.cuota)} con ajuste por ICC. Ingreso: ${fmt(result.cuota * 2)}.`
+      : `Simulación: ${productoSeleccionado.nombre} — ${cuotas} cuotas, cuota inicial ${fmt(result.cuota)} con ajuste por ICC. Ingreso: ${fmt(result.cuota * 2)}. Precio contado: ${fmt(result.precioContado)}.`
 
     try {
       const res = await fetch('/api/leads', {
@@ -129,7 +144,7 @@ export default function LoanSimulator() {
   }
   const waLink = result && productoSeleccionado && typeof result.cuota === 'number'
     ? `https://wa.me/${tipo === 'piscina' ? process.env.NEXT_PUBLIC_WA_HERNAN || '5491126036495' : process.env.NEXT_PUBLIC_WA_DANIEL || '5491126036495'}?text=${encodeURIComponent(
-        `Hola, simulé ${productoSeleccionado.nombre} en ${cuotas} cuotas (${result.label ?? cuotas + ' cuotas'}). Me quedan $${result.cuota.toLocaleString('es-AR')}/mes. Quiero asesorarme.`
+        `Hola, simulé ${productoSeleccionado.nombre} en ${cuotas} cuotas, con una cuota inicial de $${result.cuota.toLocaleString('es-AR')}. Quiero asesorarme.`
       )}`
     : '#'
 
@@ -143,7 +158,7 @@ export default function LoanSimulator() {
           <h3 className="font-bold text-eco-text" style={{ fontFamily: 'var(--font-display)' }}>
             Calculá tu cuota
           </h3>
-          <p className="text-eco-text-muted text-xs">Sin banco ni garante · piscinas cuota fija · viviendas y combos por ICC</p>
+          <p className="text-eco-text-muted text-xs">Sin banco ni garante · sin interés con ajuste por ICC · evaluación de Admisión</p>
         </div>
       </div>
 
@@ -154,18 +169,19 @@ export default function LoanSimulator() {
           <select
             value={tipo}
             onChange={(e) => {
-              const nuevoTipo = e.target.value as 'modulo' | 'piscina'
+              const nuevoTipo = e.target.value as Tipo
               setTipo(nuevoTipo)
-              const lista = nuevoTipo === 'modulo' ? modulos : piscinas
+              setResult(null)
+              const lista = nuevoTipo === 'wood' ? productosWood : piscinas
               if (lista.length > 0) setProductoId(lista[0].id)
-              // Las piscinas no permiten plazos mayores a 36 cuotas — reacomodar si hace falta.
-              const opciones = nuevoTipo === 'piscina' ? CUOTAS_PISCINA : CUOTAS_MODULO
-              if (!opciones.includes(cuotas)) setCuotas(opciones[opciones.length - 1])
+              // Cada línea tiene sus planes: reacomodar el plazo si no existe en la nueva.
+              const opciones = nuevoTipo === 'piscina' ? CUOTAS_PISCINA : CUOTAS_WOOD
+              if (!opciones.includes(cuotas)) setCuotas(opciones[0])
             }}
             className="w-full bg-eco-bg-surface border border-eco-border rounded-lg px-3 py-2.5 text-eco-text text-sm focus:outline-none focus:border-eco-green"
           >
-            <option value="modulo">Vivienda Modular / Quincho</option>
             <option value="piscina">Piscina de fibra</option>
+            <option value="wood">Vivienda Wood Frame llave en mano</option>
           </select>
         </div>
 
@@ -211,16 +227,23 @@ export default function LoanSimulator() {
             className="bg-eco-bg-surface border border-eco-border rounded-xl p-6 mb-4"
           >
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+              {tipo === 'piscina' ? (
+                <div>
+                  <p className="text-xs text-eco-text-muted mb-1">Precio contado</p>
+                  <p className="text-lg font-bold text-eco-text">{fmt(result.precioContado)}</p>
+                </div>
+              ) : (
+                <div>
+                  <p className="text-xs text-eco-text-muted mb-1">Superficie</p>
+                  <p className="text-lg font-bold text-eco-text">{productoSeleccionado?.nombre.replace('Vivienda Wood Frame ', '')}</p>
+                </div>
+              )}
               <div>
-                <p className="text-xs text-eco-text-muted mb-1">Precio contado</p>
-                <p className="text-lg font-bold text-eco-text">{fmt(result.precioContado)}</p>
-              </div>
-              <div>
-                <p className="text-xs text-eco-text-muted mb-1">Ingreso inicial</p>
+                <p className="text-xs text-eco-text-muted mb-1">Ingreso (2 cuotas)</p>
                 <p className="text-lg font-bold text-eco-text">{fmt(result.cuota * 2)}</p>
               </div>
               <div>
-                <p className="text-xs text-eco-text-muted mb-1">Tu cuota mensual</p>
+                <p className="text-xs text-eco-text-muted mb-1">Tu cuota inicial</p>
                 <motion.p
                   key={result.cuota}
                   initial={{ scale: 0.8 }}
@@ -233,7 +256,9 @@ export default function LoanSimulator() {
               </div>
             </div>
             <p className="text-eco-text-muted text-xs mt-3">
-              Valores orientativos. El asesor te confirma el plan exacto con flete e instalación incluidos.
+              {tipo === 'piscina'
+                ? 'Cuota inicial de referencia sobre el precio de lista, sin interés con ajuste por ICC. Traslado e instalación incluidos. Podés pedir la entrega desde la cuota 3. Sujeto a evaluación de Admisión por videollamada.'
+                : 'Cuota inicial de referencia, sin interés con ajuste por ICC. Traslado, instalación y platea de fundación incluidos. Entrega desde los 6 meses. Sujeto a evaluación de Admisión por videollamada.'}
             </p>
           </motion.div>
         )}

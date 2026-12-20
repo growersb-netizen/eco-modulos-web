@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { MapPin, Clock, CheckCircle } from 'lucide-react'
+import Link from 'next/link'
 import { formatPeso } from '@/lib/utils'
 import { getUbicacion, calcularFlete, clearUbicacion, type TipoProducto, type UbicacionGuardada } from '@/lib/flete'
 
@@ -29,9 +30,12 @@ interface Props {
   precioContado: number
   tipoProducto: TipoProducto
   incluidos: string[]
+  /** Precio de lista de la piscina: con tarjeta se paga en 6 cuotas sin interés sobre este valor. */
+  precioLista?: number
 }
 
-export default function PriceWithFlete({ precioContado, tipoProducto, incluidos }: Props) {
+export default function PriceWithFlete({ precioContado, tipoProducto, incluidos, precioLista }: Props) {
+  const esModulo = tipoProducto === 'modulo' || tipoProducto === 'modulo_18'
   const [ubicacion, setUbicacion] = useState<UbicacionGuardada | null>(null)
 
   useEffect(() => {
@@ -101,11 +105,27 @@ export default function PriceWithFlete({ precioContado, tipoProducto, incluidos 
             </button>
           </>
         )}
-        <p className="text-eco-text-muted text-xs mt-3">
-          <a href="/financiacion" className="text-eco-teal font-semibold hover:underline">
-            También disponible en cuotas →
-          </a>
-        </p>
+        {esModulo ? (
+          <p className="text-eco-text-muted text-xs mt-3">
+            Los módulos se venden de contado. ¿Buscás una vivienda en cuotas?{' '}
+            <Link href="/modulos#wood-frame" className="text-eco-teal font-semibold hover:underline">
+              Mirá las viviendas Wood Frame →
+            </Link>
+          </p>
+        ) : (
+          <div className="text-eco-text-muted text-xs mt-3 space-y-1">
+            {precioLista ? (
+              <p>
+                Con tarjeta: <strong className="text-eco-text">6 cuotas sin interés de {formatPeso(Math.round(precioLista / 6))}</strong> (precio de lista {formatPeso(precioLista)}, traslado aparte).
+              </p>
+            ) : null}
+            <p>
+              <a href="/financiacion" className="text-eco-teal font-semibold hover:underline">
+                O financiación propia de 24 a 120 cuotas, sin banco →
+              </a>
+            </p>
+          </div>
+        )}
       </div>
 
       {/* Value stack */}
