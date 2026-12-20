@@ -4,7 +4,7 @@ import { Leaf, MapPin, Phone, Mail, Clock, Share2, MessageCircle } from 'lucide-
 const links = [
   { href: '/modulos',     label: 'Módulos' },
   { href: '/piscinas',    label: 'Piscinas' },
-  { href: '/combo',       label: 'Combo Módulo + Piscina' },
+  { href: '/combo',       label: 'Combos Pileta + Quincho' },
   { href: '/financiacion',label: 'Financiación' },
   { href: '/obras',       label: 'Galería de Obras' },
   { href: '/nosotros',    label: 'Nosotros' },

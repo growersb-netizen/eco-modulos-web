@@ -2,62 +2,81 @@
 
 import Image from 'next/image'
 import SectionTitle from '@/components/shared/SectionTitle'
-import { MessageCircle, CheckCircle, Gift } from 'lucide-react'
+import { MessageCircle, CheckCircle, XCircle, Flame, Video, CalendarCheck, ShieldCheck, Recycle } from 'lucide-react'
 import { formatPeso } from '@/lib/utils'
 
-// Precios calculados: vivienda a $690.000/m² (financiado) + piscina a precio contado.
-// Válidos como precio promocional octubre 2026.
+// Combos EcoFiver × Nueva Tierra — propuesta del propietario del 15/12/2026, precios de diciembre 2026.
+// Mismos números que los robots de venta (eco-multiagente/tools/politica_comercial.py) y los flyers del CRM.
+const WA = '5491168733406'
+const wa = (msg: string) => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`
+
+const r100 = (x: number) => Math.round(x / 100) * 100
+const cuota = (total: number, n: number) => r100(total / n)
+const mitad = (total: number) => r100(total / 2)
+const cuotaPileta = (total: number, n: number) => {
+  const c = total / n
+  let k = 1
+  while (k * c + 1 < total / 2) k++
+  return k
+}
+const cuotaQuincho = (n: number) => (n === 24 ? 5 : 4)
+const PLAZOS = [12, 18, 24]
+
 const COMBOS = [
   {
-    id: 'c1',
-    vivienda: 'Vivienda 36 m²',
-    piscina: 'Piscina Minimalista 4 m',
-    piscinaDetalle: '3,97 × 2,46 × 1,20 m',
-    precioPromo: 27840000,
-    cuota120: 228197,
-    cuota60: 449032,
-    ingreso: 456393,
+    nombre: 'Ombú', sub: 'Para empezar',
+    incluye: [
+      ['Pileta Arco Romano Chico', '4,60 × 2,35 m, con instalación'],
+      ['Quincho Ombú 12 m²', '3,60 × 3,35 m, kit para armar'],
+      ['Mesa de picnic Ribera', '1,80 m, para 8 personas'],
+    ],
+    lista: 8018000, combo: 7220000, contado: 5345000,
   },
   {
-    id: 'c2',
-    vivienda: 'Vivienda 45 m²',
-    piscina: 'Piscina Playa Húmeda 5,20 m',
-    piscinaDetalle: '5,20 × 2,45 × 1,10/1,30 m',
-    precioPromo: 34340000,
-    cuota120: 281475,
-    cuota60: 554032,
-    ingreso: 562950,
+    nombre: 'Tala', sub: 'El más pedido',
+    incluye: [
+      ['Pileta Arco Romano Mediano', '6,40 × 2,94 m, con instalación'],
+      ['Quincho Tala 18 m²', '4,80 × 3,75 m, kit para armar'],
+      ['Mesa de picnic Ribera', '1,80 m, para 8 personas'],
+      ['Banco Médanos + 2 maceteros Brote', 'banco de 1,60 m'],
+    ],
+    lista: 10065000, combo: 9060000, contado: 6710000,
   },
   {
-    id: 'c3',
-    vivienda: 'Vivienda 60 m²',
-    piscina: 'Piscina Minimalista 6,40 m',
-    piscinaDetalle: '6,40 × 3,00 × 1,40 m',
-    precioPromo: 45090000,
-    cuota120: 369590,
-    cuota60: 727258,
-    ingreso: 739180,
-  },
-  {
-    id: 'c4',
-    vivienda: 'Vivienda 72 m²',
-    piscina: 'Piscina Playa y Abanico 9,20 m',
-    piscinaDetalle: '9,20 × 3,80 × 1,25/1,80 m',
-    precioPromo: 55180000,
-    cuota120: 452295,
-    cuota60: 889677,
-    ingreso: 904590,
+    nombre: 'Algarrobo', sub: 'Patio completo',
+    incluye: [
+      ['Pileta Arco Romano Grande', '8,10 × 3,35 m, con instalación'],
+      ['Quincho Algarrobo 24 m²', '6,00 × 4,00 m, kit para armar'],
+      ['Mesa de picnic Ribera', '1,80 m, para 8 personas'],
+      ['2 bancos Médanos + 4 maceteros Brote', 'bancos de 1,60 m'],
+    ],
+    lista: 13264000, combo: 11940000, contado: 8843000,
   },
 ]
 
-const BONIFICACIONES = [
-  'Instalación eléctrica',
-  'Instalación de baños',
-  'Bordes atérmicos para la piscina',
-  'Flete a todo el país',
+const QUINCHOS = [
+  { n: 'Ombú', m2: '12 m²', med: '3,60 × 3,35 m', techo: '3,80 × 4,07 m', postes: 8, gente: '8 personas', kg: 576, armado: '1 día' },
+  { n: 'Tala', m2: '18 m²', med: '4,80 × 3,75 m', techo: '5,00 × 4,46 m', postes: 10, gente: '12 personas', kg: 747, armado: '1 día y medio' },
+  { n: 'Algarrobo', m2: '24 m²', med: '6,00 × 4,00 m', techo: '6,20 × 4,71 m', postes: 12, gente: '16 personas', kg: 963, armado: '2 días' },
 ]
 
-const WA_BASE = 'https://wa.me/5491126036495?text='
+const FAQ = [
+  ['¿Las cuotas son fijas?', 'En 12 cuotas, sí: son fijas. En 18 y 24 cuotas la primera es la que figura y se ajustan cada mes por el índice de la construcción (CAC).'],
+  ['¿Cuándo recibo cada cosa?', 'Nada sale en las cuotas 1 y 2. El quincho y los muebles salen juntos en la cuota 4 (en 24 cuotas, en la 5). La pileta sale al llegar a la mitad del precio combo: en ese momento ya tenés todo en tu casa y la otra mitad la seguís pagando con todo instalado.'],
+  ['¿Puedo recibir todo antes?', 'Sí. Si ponés la mitad del precio combo al firmar, te llevás todo ese día y el resto lo pagás en 12 cuotas fijas. Si un mes adelantás, se descuenta del final y las entregas llegan antes.'],
+  ['¿Qué incluye el quincho?', 'Es un kit de madera plástica reciclada: todas las piezas cortadas a medida, numeradas y agujereadas, con los herrajes. No incluye la chapa del techo, los perfiles de acero del techo, el cemento de los pozos ni la colocación. Se arma entre dos personas con taladro y llave.'],
+  ['¿Puedo hacer asado bajo el quincho?', 'No. La madera plástica es plástico y se derrite con el fuego: la parrilla tiene que estar separada al menos 1,5 m del quincho, nunca adentro ni pegada a un poste.'],
+  ['¿El flete está incluido?', 'La pileta incluye la instalación. El flete de la pileta se suma aparte, según la distancia desde nuestra planta de Zárate; tu asesor te lo confirma con tu localidad.'],
+  ['¿Qué piden para entrar al plan?', 'Hacemos una videollamada de Admisión por WhatsApp: repasamos lo que hablaste con tu asesor, verificamos tu identidad con el DNI y revisamos tu perfil crediticio. Admisión te confirma si podés acceder al plan. No pedimos fotos de documentos por chat.'],
+  ['¿Puedo cambiar algo del combo?', 'Sí: otro tamaño de quincho, otra pileta o más muebles. Tu asesor arma el combo a medida y te confirma el precio.'],
+]
+
+const PASOS: [typeof Video, string, string][] = [
+  [CalendarCheck, 'Agendamos el día y la hora', 'Tu asesor te ofrece los turnos disponibles.'],
+  [MessageCircle, 'Repasamos tu plan', 'Combo, plazo, cuotas y entregas que hablaste con tu asesor.'],
+  [Video, 'Verificamos tu identidad', 'Con tu DNI a mano, por la cámara.'],
+  [ShieldCheck, 'Revisamos tu perfil crediticio', 'Admisión te confirma si podés acceder al plan.'],
+]
 
 export default function ComboPageClient() {
   return (
@@ -65,33 +84,32 @@ export default function ComboPageClient() {
       {/* Hero */}
       <section className="pt-28 pb-16 bg-eco-bg border-b border-eco-border">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <span className="badge-promo-oct mb-5">
-            Promo Octubre 2026
-          </span>
+          <span className="badge-promo-oct mb-5">EcoFiver × Nueva Tierra</span>
           <h1
             className="text-5xl sm:text-7xl font-extrabold text-eco-text uppercase leading-[0.92] mb-6"
             style={{ fontFamily: 'var(--font-display)' }}
           >
-            Combo Vivienda<br />
-            <span className="text-eco-teal">+ Piscina</span>
+            Tu patio completo<br />
+            <span className="text-eco-teal">en cuotas</span>
           </h1>
           <p className="text-eco-text-muted text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
-            Tu vivienda y tu piscina juntas, a precio promocional de octubre. Elegís el combo que más te cierra — nosotros lo financiamos hasta 120 cuotas, con instalación, baños, bordes y flete incluidos.
+            Pileta de fibra EcoFiver con instalación, quincho y muebles de madera plástica reciclada de Nueva Tierra.
+            Sin tarjeta y sin banco: elegís el plazo, pagás en cuotas y recibís por etapas. Al llegar a la mitad, ya tenés todo en tu casa.
           </p>
           <a
-            href={WA_BASE + encodeURIComponent('Hola! Quiero info sobre los combos vivienda + piscina de octubre.')}
+            href={wa('Hola! Quiero info de los combos EcoFiver × Nueva Tierra (pileta + quincho + muebles).')}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 bg-eco-green hover:bg-eco-green-light text-white font-bold px-8 py-4 rounded-xl transition-all btn-glow-navy"
           >
-            <MessageCircle className="w-5 h-5" />Consultar combos por WhatsApp
+            <MessageCircle className="w-5 h-5" />Consultar por WhatsApp
           </a>
         </div>
         <div className="max-w-6xl mx-auto px-4 mt-12">
           <div className="relative w-full h-[260px] sm:h-[380px] rounded-2xl overflow-hidden">
             <Image
-              src="/hero-combo.jpg"
-              alt="Vivienda modular con piscina — combo octubre EcoFiver"
+              src="/hero-piscinas-instalada.jpg"
+              alt="Pileta de fibra EcoFiver instalada en un patio"
               fill
               className="object-cover"
               sizes="(max-width: 1152px) 100vw, 1152px"
@@ -100,140 +118,164 @@ export default function ComboPageClient() {
         </div>
       </section>
 
-      {/* Bonificaciones del mes — barra */}
-      <section className="bg-eco-bg-card border-b border-eco-border py-5">
-        <div className="max-w-5xl mx-auto px-4">
-          <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
-            <span className="text-orange-400 font-bold text-sm uppercase tracking-widest flex items-center gap-2">
-              <Gift className="w-4 h-4" />Todo octubre incluye:
-            </span>
-            {BONIFICACIONES.map((b) => (
-              <div key={b} className="flex items-center gap-2 text-eco-text-muted text-sm">
-                <CheckCircle className="w-3.5 h-3.5 text-eco-green flex-shrink-0" />
-                <span>{b}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Los 4 combos */}
-      <section className="py-16 max-w-5xl mx-auto px-4">
+      {/* Los 3 combos */}
+      <section className="py-16 max-w-6xl mx-auto px-4">
         <SectionTitle
-          titulo="Los 4 combos de octubre"
-          subtitulo="Elegís el que más te cierra, y lo financiamos. Precio fijo todo el mes — lo que ves es lo que pagás."
+          titulo="Tres combos para empezar"
+          subtitulo="El combo tiene 10 % menos que el precio de lista de cada cosa. De contado, todavía menos."
         />
-        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {COMBOS.map((combo) => {
-            const msg = `Hola! Me interesa el combo ${combo.vivienda} + ${combo.piscina}. Precio promocional octubre ${formatPeso(combo.precioPromo)}. Quiero armar mi plan.`
-            return (
-              <div key={combo.id} className="card-premium card-accent-gold p-6 flex flex-col gap-4 relative">
-                <div className="absolute top-4 right-4">
-                  <span className="badge-promo-oct badge-promo-oct-sm">
-                    Promo oct.
-                  </span>
-                </div>
-
-                {/* Descripción */}
-                <div>
-                  <p className="text-eco-text-muted text-xs uppercase tracking-widest mb-1">Combo</p>
-                  <h3
-                    className="text-xl font-extrabold text-eco-text leading-tight"
-                    style={{ fontFamily: 'var(--font-display)' }}
-                  >
-                    {combo.vivienda}
-                  </h3>
-                  <p className="text-eco-teal font-semibold mt-0.5">{combo.piscina}</p>
-                  <p className="text-eco-text-muted text-xs mt-0.5">{combo.piscinaDetalle}</p>
-                </div>
-
-                {/* Precio promo */}
-                <div className="border-t border-eco-border pt-4">
-                  <p className="text-eco-text-muted text-xs mb-1">Precio promocional octubre</p>
-                  <p
-                    className="text-2xl font-extrabold text-eco-text"
-                    style={{ fontFamily: 'var(--font-display)' }}
-                  >
-                    {formatPeso(combo.precioPromo)}
-                  </p>
-                </div>
-
-                {/* Cuotas */}
-                <div className="bg-eco-bg-surface rounded-xl p-4 text-center">
-                  <p className="text-eco-text-muted text-xs mb-1">120 cuotas ICC desde</p>
-                  <p
-                    className="text-2xl font-extrabold text-eco-teal"
-                    style={{ fontFamily: 'var(--font-display)' }}
-                  >
-                    {formatPeso(combo.cuota120)}
-                    <span className="text-sm font-normal text-eco-text-muted">/mes</span>
-                  </p>
-                  <p className="text-eco-text-muted text-xs mt-1">
-                    60 cuotas: {formatPeso(combo.cuota60)}/mes
-                  </p>
-                  <p className="text-eco-text-muted text-xs mt-1">
-                    Ingreso inicial: equivalente a 2 cuotas del plan elegido
-                  </p>
-                </div>
-
-                {/* Bonificaciones */}
-                <div className="space-y-1.5 pt-1">
-                  {BONIFICACIONES.map((b) => (
-                    <div key={b} className="flex items-center gap-2 text-xs text-eco-text-muted">
-                      <CheckCircle className="w-3 h-3 text-eco-green flex-shrink-0" />
-                      <span>{b}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <a
-                  href={WA_BASE + encodeURIComponent(msg)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 bg-eco-green hover:bg-eco-green-light text-white font-bold px-4 py-3 rounded-xl transition-all btn-glow-navy mt-auto"
-                >
-                  <MessageCircle className="w-4 h-4" />Consultar este combo
-                </a>
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+          {COMBOS.map((c) => (
+            <div key={c.nombre} className={`card-premium p-6 flex flex-col gap-4 relative ${c.nombre === 'Tala' ? 'card-accent-gold' : ''}`}>
+              <div>
+                <p className="text-eco-teal text-xs uppercase tracking-widest mb-1">{c.sub}</p>
+                <h3 className="text-2xl font-extrabold text-eco-text leading-tight" style={{ fontFamily: 'var(--font-display)' }}>
+                  Combo {c.nombre}
+                </h3>
               </div>
-            )
-          })}
+              <ul className="space-y-2">
+                {c.incluye.map(([t1, t2]) => (
+                  <li key={t1} className="flex gap-2 text-sm">
+                    <CheckCircle className="w-4 h-4 text-eco-green flex-shrink-0 mt-0.5" />
+                    <span><span className="text-eco-text font-semibold">{t1}</span><br /><span className="text-eco-text-muted text-xs">{t2}</span></span>
+                  </li>
+                ))}
+              </ul>
+              <div className="border-t border-eco-border pt-4">
+                <p className="text-eco-text-muted text-xs">Precio de lista <span className="line-through">{formatPeso(c.lista)}</span></p>
+                <p className="text-eco-text-muted text-xs mt-2">Precio combo, 10 % menos</p>
+                <p className="text-3xl font-extrabold text-eco-text" style={{ fontFamily: 'var(--font-display)' }}>{formatPeso(c.combo)}</p>
+                <p className="text-eco-text-muted text-sm mt-1">De contado: <span className="text-eco-text font-semibold">{formatPeso(c.contado)}</span></p>
+              </div>
+              <div className="bg-eco-bg-surface rounded-xl p-4">
+                {PLAZOS.map((n) => (
+                  <div key={n} className="flex items-baseline justify-between py-1">
+                    <span className="text-eco-text-muted text-xs">{n} cuotas {n === 12 ? 'fijas' : '(CAC)'}</span>
+                    <span className={`font-extrabold ${n === 12 ? 'text-eco-teal text-xl' : 'text-eco-text'}`} style={{ fontFamily: 'var(--font-display)' }}>
+                      {formatPeso(cuota(c.combo, n))}
+                    </span>
+                  </div>
+                ))}
+                <p className="text-eco-text-muted text-xs mt-2">Con la mitad ({formatPeso(mitad(c.combo))}) ya tenés todo en tu casa.</p>
+              </div>
+              <a
+                href={wa(`Hola! Me interesa el Combo ${c.nombre} (pileta + quincho + muebles). Precio combo ${formatPeso(c.combo)}.`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 bg-eco-green hover:bg-eco-green-light text-white font-bold px-4 py-3 rounded-xl transition-all btn-glow-navy mt-auto"
+              >
+                <MessageCircle className="w-4 h-4" />Consultar el Combo {c.nombre}
+              </a>
+            </div>
+          ))}
         </div>
         <p className="text-eco-text-muted text-xs text-center mt-6">
-          Precios promocionales de octubre. Cuotas en pesos, ajustadas por índice ICC. Incluyen instalación eléctrica, baños, bordes atérmicos y flete. La cotización final se confirma con el asesor.
+          Precios de diciembre de 2026, sujetos a cambios. Flete de la pileta aparte según la distancia desde Zárate. El quincho es un kit para armar:
+          la chapa y los perfiles del techo se compran aparte y no incluye colocación. Plan sujeto a la evaluación de Admisión.
         </p>
       </section>
 
-      {/* Por qué el combo */}
-      <section className="py-20 bg-eco-bg-surface border-y border-eco-border">
-        <div className="max-w-4xl mx-auto px-4">
-          <SectionTitle titulo="Todo resuelto. Un solo plan." subtitulo="No hay que coordinar proveedores, pedir presupuestos ni armar combos — viene todo junto, calculado y listo." />
-          <div className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-6">
-            {[
-              {
-                icono: '🏠',
-                titulo: 'Precio cerrado, sin sorpresas',
-                desc: 'El valor del combo es el precio promocional de octubre. No hay extras ocultos ni actualizaciones de último momento — lo que ves es lo que firmás.',
-              },
-              {
-                icono: '📋',
-                titulo: 'Un solo plan hasta 120 cuotas',
-                desc: 'Vivienda y piscina juntas en una sola cuota mensual. Sin banco, sin garante. Ajuste por ICC — no por dólar, no por inflación general.',
-              },
-              {
-                icono: '🚚',
-                titulo: 'Cuatro extras sin cargo en octubre',
-                desc: 'Instalación eléctrica, baños, bordes atérmicos para la piscina y flete a todo el país — incluidos en el precio, sin negociar ni cotizar aparte.',
-              },
-            ].map(({ icono, titulo, desc }) => (
-              <div key={titulo} className="card-premium p-6">
-                <span className="text-3xl mb-4 block">{icono}</span>
-                <h3 className="font-bold text-eco-text mb-2" style={{ fontFamily: 'var(--font-display)' }}>
-                  {titulo}
-                </h3>
-                <p className="text-eco-text-muted text-sm">{desc}</p>
+      {/* Cuándo recibís cada cosa */}
+      <section className="py-16 bg-eco-bg-surface border-y border-eco-border">
+        <div className="max-w-5xl mx-auto px-4">
+          <SectionTitle titulo="Pagás en cuotas y recibís por etapas" subtitulo="Nada sale en las cuotas 1 y 2. Después llega todo, y la pileta al llegar a la mitad." />
+          <div className="mt-10 overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="text-eco-text-muted text-xs uppercase tracking-widest">
+                  <th className="text-left py-2 pr-4">Combo</th>
+                  {PLAZOS.map((n) => <th key={n} className="text-left py-2 px-3">{n} cuotas</th>)}
+                </tr>
+              </thead>
+              <tbody>
+                {COMBOS.map((c) => (
+                  <tr key={c.nombre} className="border-t border-eco-border align-top">
+                    <td className="py-3 pr-4 font-semibold text-eco-text">Combo {c.nombre}</td>
+                    {PLAZOS.map((n) => (
+                      <td key={n} className="py-3 px-3 text-eco-text-muted">
+                        <span className="text-eco-text font-bold">{formatPeso(cuota(c.combo, n))}</span>
+                        <br />Quincho y muebles: cuota {cuotaQuincho(n)}
+                        <br />Pileta: cuota {cuotaPileta(c.combo, n)}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {COMBOS.map((c) => (
+              <div key={c.nombre} className="card-premium p-5 text-center">
+                <p className="text-eco-text-muted text-xs uppercase tracking-widest">Combo {c.nombre} · la mitad al firmar</p>
+                <p className="text-2xl font-extrabold text-eco-teal mt-1" style={{ fontFamily: 'var(--font-display)' }}>{formatPeso(mitad(c.combo))}</p>
+                <p className="text-eco-text-muted text-sm">y te llevás todo ese día; el resto en 12 cuotas fijas de {formatPeso(cuota(mitad(c.combo), 12))}</p>
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Quincho */}
+      <section className="py-16 max-w-5xl mx-auto px-4">
+        <SectionTitle titulo="Quincho Rústico en madera plástica" subtitulo="No se pudre, no se pinta y no lo comen las termitas. Lo fabricamos con plástico reciclado en Zárate." />
+        <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {QUINCHOS.map((q) => (
+            <div key={q.n} className="card-premium p-5">
+              <h3 className="text-lg font-extrabold text-eco-text" style={{ fontFamily: 'var(--font-display)' }}>{q.n} · {q.m2}</h3>
+              <ul className="text-eco-text-muted text-sm mt-3 space-y-1">
+                <li>{q.med} entre postes</li>
+                <li>Techo con aleros {q.techo}</li>
+                <li>{q.postes} postes de 10 × 10 cm</li>
+                <li>Ideal para {q.gente}</li>
+                <li>Se arma en {q.armado} entre dos</li>
+                <li className="flex items-center gap-1"><Recycle className="w-3.5 h-3.5 text-eco-green" />{q.kg} kg de plástico reciclado</li>
+              </ul>
+            </div>
+          ))}
+        </div>
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="card-premium p-6">
+            <h3 className="font-bold text-eco-text mb-3" style={{ fontFamily: 'var(--font-display)' }}>Qué trae el kit</h3>
+            {['Postes, vigas, correas y refuerzos cortados a medida', 'Piezas numeradas y agujereadas, con los herrajes', 'Anclajes metálicos para los postes', 'Manual de armado paso a paso'].map((t) => (
+              <p key={t} className="flex gap-2 text-sm text-eco-text-muted py-0.5"><CheckCircle className="w-4 h-4 text-eco-green flex-shrink-0 mt-0.5" />{t}</p>
+            ))}
+          </div>
+          <div className="card-premium p-6">
+            <h3 className="font-bold text-eco-text mb-3" style={{ fontFamily: 'var(--font-display)' }}>Qué va aparte</h3>
+            {['Chapa del techo y perfiles de acero (corralón)', 'Cemento para los dados de los pozos', 'Colocación'].map((t) => (
+              <p key={t} className="flex gap-2 text-sm text-eco-text-muted py-0.5"><XCircle className="w-4 h-4 text-eco-text-muted flex-shrink-0 mt-0.5" />{t}</p>
+            ))}
+            <p className="flex gap-2 text-sm text-eco-text mt-3"><Flame className="w-4 h-4 text-orange-400 flex-shrink-0 mt-0.5" />La parrilla va separada al menos 1,5 m del quincho: es plástico.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Admisión */}
+      <section className="py-16 bg-eco-bg-surface border-y border-eco-border">
+        <div className="max-w-4xl mx-auto px-4">
+          <SectionTitle titulo="Tu videollamada de Admisión" subtitulo="El paso para entrar al plan. Por WhatsApp, en el horario que te quede cómodo." />
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {PASOS.map(([I, t, d]) => (
+              <div key={t} className="card-premium p-5 flex gap-3">
+                <I className="w-6 h-6 text-eco-teal flex-shrink-0" />
+                <div><p className="font-bold text-eco-text">{t}</p><p className="text-eco-text-muted text-sm">{d}</p></div>
+              </div>
+            ))}
+          </div>
+          <p className="text-eco-text-muted text-sm text-center mt-6">Conviene que estén los que deciden en casa. No pedimos fotos de documentos por chat.</p>
+        </div>
+      </section>
+
+      {/* Preguntas */}
+      <section className="py-16 max-w-3xl mx-auto px-4">
+        <SectionTitle titulo="Preguntas frecuentes" subtitulo="Lo que más nos preguntan de los combos." />
+        <div className="mt-8 space-y-4">
+          {FAQ.map(([q, r]) => (
+            <details key={q} className="card-premium p-5">
+              <summary className="font-bold text-eco-text cursor-pointer">{q}</summary>
+              <p className="text-eco-text-muted text-sm mt-3">{r}</p>
+            </details>
+          ))}
         </div>
       </section>
 
@@ -241,23 +283,19 @@ export default function ComboPageClient() {
       <section className="py-24 bg-eco-green-dark relative overflow-hidden">
         <div className="absolute inset-0 hero-grid-pattern opacity-60" />
         <div className="relative z-10 max-w-3xl mx-auto px-4 text-center">
-          <h2
-            className="text-4xl sm:text-5xl font-extrabold text-white mb-4 uppercase"
-            style={{ fontFamily: 'var(--font-display)' }}
-          >
-            Octubre es el mes<br />para arrancar.
+          <h2 className="text-4xl sm:text-5xl font-extrabold text-white mb-4 uppercase" style={{ fontFamily: 'var(--font-display)' }}>
+            Armá tu patio<br />por etapas.
           </h2>
           <p className="text-white/60 mb-10 text-lg">
-            Precio promocional con instalación eléctrica, baños, bordes atérmicos y flete incluidos.
-            Solo durante octubre, solo en financiación.
+            Contanos qué espacio tenés y en cuánto tiempo lo querés. Te armamos el combo, las cuotas y las fechas de entrega.
           </p>
           <a
-            href={WA_BASE + encodeURIComponent('Hola! Quiero info sobre los combos vivienda + piscina de octubre con todo incluido.')}
+            href={wa('Hola! Quiero armar mi combo de pileta + quincho + muebles en cuotas.')}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 bg-white text-eco-green-dark font-bold px-8 py-4 rounded-xl hover:bg-green-50 transition-all shadow-[0_4px_20px_rgba(0,0,0,0.18)] hover:shadow-[0_8px_36px_rgba(0,0,0,0.28)] hover:-translate-y-0.5"
           >
-            <MessageCircle className="w-5 h-5" />Consultar mi combo por WhatsApp
+            <MessageCircle className="w-5 h-5" />Consultar por WhatsApp 11 6873-3406
           </a>
         </div>
       </section>

@@ -9,12 +9,12 @@ import type { Metadata } from 'next'
 export const revalidate = 0
 
 export const metadata: Metadata = {
-  title: 'Financiación Directa Sin Banco | Solo tu DNI | EcoFiver',
-  description: 'Vivienda modular o piscina en cuotas, sin banco ni garante. Solo necesitás tu DNI. Piscinas con cuota fija hasta 36 meses. Viviendas y combos hasta 120 cuotas. Aprobación el mismo día. Todo el país.',
+  title: 'Financiación Directa Sin Banco | EcoFiver',
+  description: 'Vivienda modular, piscina o patio completo en cuotas, sin banco ni garante. Piscinas con cuota fija hasta 36 meses, viviendas hasta 120 cuotas y combos pileta + quincho + muebles en 12, 18 o 24 cuotas. Evaluación por videollamada. Todo el país.',
   keywords: [
     'financiación sin banco vivienda modular',
     'piscina en cuotas sin banco argentina',
-    'cuotas sin garante DNI',
+    'cuotas sin garante',
     'vivienda modular financiada',
     'piscinas a plazo sin banco',
     'financiación directa fábrica cooperativa',
@@ -23,19 +23,19 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://ecomodulosypiscinas.com.ar/financiacion' },
   openGraph: {
     title: 'Financiación Directa Sin Banco | EcoFiver',
-    description: 'Tu vivienda o piscina en cuotas. Sin banco, sin garante, solo tu DNI. Aprobación el mismo día. Todo el país.',
+    description: 'Tu vivienda, tu piscina o tu patio completo en cuotas. Sin banco y sin garante. Evaluación por videollamada. Todo el país.',
     url: 'https://ecomodulosypiscinas.com.ar/financiacion',
   },
 }
 
 const FAQ = [
-  { q: '¿Qué se requiere para acceder a la financiación?', r: 'Solo DNI argentino y teléfono de contacto. No pedimos recibo de sueldo, garante ni historial crediticio. La aprobación es directa con nuestro equipo comercial — sin banco, sin trámites.' },
-  { q: '¿Las cuotas son fijas o se ajustan?', r: 'Las piscinas tienen cuota 100% fija en pesos desde el primer día: el valor que firmás es el que pagás durante todo el plan. Las viviendas modulares y los combos módulo + piscina se ajustan por índice ICC (el índice oficial de la construcción), no por dólar ni inflación general — lo que protege el valor de tu inversión.' },
+  { q: '¿Qué se requiere para acceder a la financiación?', r: 'Una videollamada de Admisión por WhatsApp: repasamos lo que hablaste con tu asesor, verificamos tu identidad con tu DNI y revisamos tu perfil crediticio. Admisión te confirma si podés acceder al plan. No pedimos garante ni pasamos por un banco, y no pedimos fotos de documentos por chat.' },
+  { q: '¿Las cuotas son fijas o se ajustan?', r: 'Las piscinas tienen cuota 100% fija en pesos desde el primer día: el valor que firmás es el que pagás durante todo el plan. Las viviendas se ajustan por índice ICC (el índice oficial de la construcción), no por dólar ni inflación general — lo que protege el valor de tu inversión.' },
   { q: '¿Hay descuento por pago contado?', r: 'Sí. Cada modelo tiene su precio de contado, que refleja un descuento sobre el precio de lista. Lo ves en el catálogo junto a cada producto.' },
   { q: '¿Puedo adelantar la entrega de mi piscina?', r: 'Sí. La entrega estándar de una piscina financiada es al completar el 50% del plan (cuota 18 en plan de 36). Podés adelantarla desde cuota 3 integrando ese 50% antes. Seguís pagando el saldo restante mensualmente.' },
   { q: '¿Cuándo se entrega mi piscina o vivienda?', r: 'Piscinas financiadas: entrega al completar el 50% del plan (cuota 18 en plan 36); adelanto posible desde cuota 3 integrando ese 50%. Viviendas WoodFrame: fecha fija desde la firma — cuota 12 (PLAN12PASOS, 36–60 cuotas), cuota 18 (PLAN18PASOS, 60–108 cuotas), cuota 24 (PLAN24PASOS, 120 cuotas). Módulos habitacionales ECO y PREMIUM: contado, instalación en el día.' },
   { q: '¿El flete y la instalación están incluidos?', r: 'Se calculan aparte según la distancia desde nuestra fábrica en Zárate y se pueden sumar al plan financiado. Nuestro equipo arma el presupuesto completo antes de confirmar.' },
-  { q: '¿Puedo financiar el combo módulo + piscina?', r: 'Sí. Se financia el total de los dos productos juntos hasta 120 cuotas ajustadas por ICC — una sola cuota, un solo plan, llave en mano.' },
+  { q: '¿Cómo funcionan los combos pileta + quincho + muebles?', r: 'Son los combos EcoFiver × Nueva Tierra: 12 cuotas fijas, o 18 y 24 cuotas con ajuste mensual por el índice de la construcción (CAC), sin tarjeta y sin banco. El quincho y los muebles llegan en la cuota 4 (en 24 cuotas, en la 5) y la pileta al llegar a la mitad del precio combo. Mirá los precios en la página de combos.' },
 ]
 
 const PLANES = [
@@ -48,7 +48,7 @@ const PLANES = [
       </>
     ),
     icono: '🏊',
-    beneficios: ['Cuota fija — sin ajustes de ningún tipo', 'Aprobación directa el mismo día', 'Entrega en cuota 18 · adelanto desde cuota 3'],
+    beneficios: ['Cuota fija — sin ajustes de ningún tipo', 'Evaluación por videollamada de Admisión', 'Entrega en cuota 18 · adelanto desde cuota 3'],
   },
   {
     nombre: 'Plan Viviendas',
@@ -64,15 +64,15 @@ const PLANES = [
   },
   {
     nombre: 'Plan Combo',
-    cuotas: 'hasta 120',
+    cuotas: '12, 18 o 24',
     desc: (
       <>
-        <strong>Vivienda y piscina en una sola cuota.</strong> Sin coordinar proveedores, sin presupuestos separados. 4 opciones cerradas para octubre — instalación eléctrica, baños, bordes y flete <strong>incluidos</strong>.
+        <strong>Pileta, quincho y muebles en un solo plan.</strong> Combos EcoFiver × Nueva Tierra con <strong>10 % menos</strong> que la lista. Recibís por etapas: con la mitad pagada ya tenés todo en tu casa.
       </>
     ),
     icono: '🔗',
-    badge: 'Promo octubre',
-    beneficios: ['4 combos cerrados para elegir', 'Hasta 120 cuotas por ICC', 'Instalación eléctrica y baños incluidos'],
+    badge: 'Nuevo',
+    beneficios: ['3 combos: Ombú, Tala y Algarrobo', '12 cuotas fijas · 18 y 24 con ajuste CAC', 'Quincho y muebles en la cuota 4'],
   },
 ]
 
@@ -80,17 +80,17 @@ const BARRERAS = [
   {
     icono: <AlertCircle className="w-5 h-5 text-orange-400" />,
     objecion: 'Me rechazaron en el banco',
-    respuesta: 'El banco no participa. La aprobación es directamente nuestra — sin análisis crediticio externo, sin score, sin scoring.',
+    respuesta: 'El banco no participa. La evaluación la hace nuestro equipo de Admisión en una videollamada, con tu identidad y tu perfil crediticio.',
   },
   {
     icono: <AlertCircle className="w-5 h-5 text-orange-400" />,
     objecion: 'No tengo garante ni recibo de sueldo',
-    respuesta: 'No los pedimos. Solo DNI argentino y número de contacto. Si trabajás en negro, de manera independiente o informal — igual calificás.',
+    respuesta: 'No pedimos garante. Si trabajás de manera independiente o informal, contalo en la videollamada: Admisión evalúa cada caso.',
   },
   {
     icono: <AlertCircle className="w-5 h-5 text-orange-400" />,
     objecion: 'Tenía deudas o historial negativo',
-    respuesta: 'No consultamos bases de datos crediticias. Evaluamos tu voluntad de pago directamente con vos — en una conversación, no en un sistema.',
+    respuesta: 'Contalo en la videollamada. Admisión revisa tu perfil crediticio y cada situación, y te dice con claridad si podés acceder al plan.',
   },
 ]
 
@@ -153,7 +153,7 @@ export default async function FinanciacionPage() {
             ¿El banco te rechazó? ¿No tenés garante o recibo de sueldo? <strong className="text-white">No importa.</strong>
           </p>
           <p className="text-white/70 text-base max-w-xl mx-auto mb-10 leading-relaxed">
-            Financiamos nosotros — directo desde la fábrica. <strong className="text-white">Solo tu DNI.</strong> Aprobación <strong className="text-white">el mismo día</strong>, sin trámites ni esperas.
+            Financiamos nosotros — directo desde la fábrica. <strong className="text-white">Sin banco y sin garante.</strong> Una <strong className="text-white">videollamada de Admisión</strong> y sabés si podés acceder.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -176,8 +176,8 @@ export default async function FinanciacionPage() {
           <div className="flex flex-wrap justify-center gap-6 lg:gap-12">
             {[
               { icon: Shield, text: 'Sin banco ni garante' },
-              { icon: CheckCircle, text: 'Solo tu DNI argentino' },
-              { icon: Clock, text: 'Aprobación el mismo día' },
+              { icon: CheckCircle, text: 'Sin tarjeta de crédito' },
+              { icon: Clock, text: 'Evaluación por videollamada' },
               { icon: CheckCircle, text: 'Garantía de fábrica 10 años' },
             ].map(({ icon: Icon, text }) => (
               <div key={text} className="flex items-center gap-2 text-eco-text-muted text-sm">
@@ -259,7 +259,7 @@ export default async function FinanciacionPage() {
             {PLANES.map((plan) => (
               <div key={plan.nombre} className="plan-card p-7 flex flex-col gap-4 relative">
                 {plan.badge && (
-                  <span className={`absolute top-5 right-5 text-[10px] font-bold uppercase tracking-wider ${plan.badge === 'Promo octubre' ? 'badge-promo-oct badge-promo-oct-sm' : 'badge-gold'}`}>
+                  <span className={`absolute top-5 right-5 text-[10px] font-bold uppercase tracking-wider ${plan.badge === 'Nuevo' ? 'badge-promo-oct badge-promo-oct-sm' : 'badge-gold'}`}>
                     {plan.badge}
                   </span>
                 )}
@@ -303,23 +303,23 @@ export default async function FinanciacionPage() {
 
       {/* ─── Por qué diferente ─────────────────── */}
       <section className="py-16 max-w-5xl mx-auto px-4">
-        <SectionTitle titulo="Por qué nuestra financiación es diferente" subtitulo="No pasás por banco, no esperás semanas y no dependés de un score crediticio." />
+        <SectionTitle titulo="Por qué nuestra financiación es diferente" subtitulo="No pasás por banco ni necesitás garante: te evaluamos nosotros, en una videollamada." />
         <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {[
             {
               icono: '🏦',
               titulo: 'Sin banco ni garante',
-              desc: 'No pasamos tu consulta por ningún banco. La aprobación es nuestra — directa, el mismo día que consultás. Sin garante, sin historial crediticio requerido.',
+              desc: 'No pasamos tu consulta por ningún banco y no pedimos garante. La evaluación es nuestra: la hace Admisión en una videollamada.',
             },
             {
               icono: '📄',
-              titulo: 'Solo tu DNI',
-              desc: 'Eso es todo lo que pedimos. Un documento. Sin recibo de sueldo, sin estado de cuenta, sin garantía real. Si sos argentino y tenés DNI, ya calificás.',
+              titulo: 'Videollamada de Admisión',
+              desc: 'Por WhatsApp, en el horario que te quede cómodo. Verificamos tu identidad con el DNI y tu perfil crediticio, y te confirmamos si podés acceder.',
             },
             {
               icono: '🔒',
               titulo: 'Cuota protegida',
-              desc: 'Piscinas: cuota 100% fija desde que firmás hasta el último mes. Viviendas y combos: ajuste por índice de la construcción — nunca por dólar ni inflación general.',
+              desc: 'Piscinas: cuota 100% fija desde que firmás hasta el último mes. Viviendas: ajuste por índice de la construcción. Combos: 12 cuotas fijas, 18 y 24 con ajuste CAC — nunca por dólar ni inflación general.',
             },
             {
               icono: '🚀',
@@ -368,7 +368,7 @@ export default async function FinanciacionPage() {
             El único requisito<br />es querer empezar.
           </h2>
           <p className="text-white/60 mb-3 text-lg">
-            Tu DNI alcanza. El banco no hace falta.
+            Sin banco y sin garante. Una videollamada y sabés si podés acceder.
           </p>
           <p className="text-white/50 mb-10">
             Hablá con nuestro equipo y armamos tu plan hoy mismo.

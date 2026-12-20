@@ -100,7 +100,7 @@ export default function ContactForm() {
             <option value="">¿Qué le interesa? *</option>
             <option value="modulo">Módulo habitacional</option>
             <option value="piscina">Piscina de fibra</option>
-            <option value="combo">Combo Módulo + Piscina</option>
+            <option value="combo">Combo Pileta + Quincho + Muebles</option>
             <option value="otro">Otro</option>
           </select>
           {errors.producto_interes && <p className="text-red-400 text-xs mt-1">{errors.producto_interes.message}</p>}

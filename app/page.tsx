@@ -222,7 +222,7 @@ export default async function HomePage() {
           <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {[
               { icon: Wrench, titulo: 'Fabricación propia', desc: <>Planta de <strong>7.000 m²</strong> en Zárate. Controlamos <strong>todo el proceso productivo</strong>.</> },
-              { icon: Shield, titulo: 'Financiación directa', desc: <><strong>Sin banco ni garante</strong>. Piscinas con <strong>cuota fija</strong>; módulos y combos hasta <strong>120 cuotas</strong> ajustadas por ICC.</> },
+              { icon: Shield, titulo: 'Financiación directa', desc: <><strong>Sin banco ni garante</strong>. Piscinas con <strong>cuota fija</strong>, viviendas hasta <strong>120 cuotas</strong> por ICC y combos pileta + quincho en <strong>12, 18 o 24 cuotas</strong>.</> },
               { icon: Truck, titulo: 'Instalación inmediata', desc: <><strong>Stock disponible</strong>. Módulos y piscinas <strong>instalados en el día</strong>. Logística propia.</> },
               { icon: Award, titulo: 'Respaldo cooperativo', desc: <>Cooperativa INAES · CUIT 30-71807393-2 · <strong>Más de 15 años</strong> de trayectoria.</> },
             ].map(({ icon: Icon, titulo, desc }) => (
@@ -260,7 +260,7 @@ export default async function HomePage() {
             ¿Tiene un proyecto en mente?
           </h2>
           <p className="text-lg text-white/60 mb-10 leading-relaxed">
-            Contáctenos sin compromiso. Financiación directa <strong className="text-white">sin banco</strong>: piscinas con <strong className="text-white">cuota fija</strong>, módulos y combos hasta <strong className="text-white">120 cuotas</strong> ajustadas por ICC.
+            Contáctenos sin compromiso. Financiación directa <strong className="text-white">sin banco</strong>: piscinas con <strong className="text-white">cuota fija</strong>, viviendas hasta <strong className="text-white">120 cuotas</strong> por ICC y combos pileta + quincho en <strong className="text-white">12, 18 o 24 cuotas</strong>.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
