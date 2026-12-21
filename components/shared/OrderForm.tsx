@@ -23,7 +23,7 @@ const FORMA_PAGO_BASE = [
 // Solo piscinas: los módulos se venden de contado.
 const FORMA_PAGO_PISCINA = [
   ...FORMA_PAGO_BASE,
-  { value: 'tarjeta',                label: 'Tarjeta de crédito: 6 cuotas sin interés sobre el precio de lista (traslado aparte)' },
+  { value: 'tarjeta',                label: 'Tarjeta de crédito: 6 cuotas sin interés sobre el precio de lista (traslado según tu localidad)' },
   { value: 'consultar_financiacion', label: 'Quiero consultar la financiación propia de 24 a 120 cuotas' },
 ]
 
@@ -245,7 +245,7 @@ export default function OrderForm({ producto }: Props) {
 
       {/* Sin seña: igual que los asesores, de contado se paga al terminar la instalación */}
       <div className="bg-eco-bg-surface border border-eco-border rounded-xl p-5">
-        <p className="text-sm font-semibold text-eco-text">No te pedimos seña ni anticipo</p>
+        <p className="text-sm font-semibold text-eco-text">Pagás con todo instalado</p>
         <p className="text-xs text-eco-text-muted mt-1">Pagás el día de la instalación, en tu domicilio, cuando el equipo termina. La fecha exacta te la confirma logística al coordinar la entrega.</p>
       </div>
 

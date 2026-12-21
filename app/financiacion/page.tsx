@@ -29,15 +29,15 @@ export const metadata: Metadata = {
 }
 
 const FAQ = [
-  { q: '¿Qué formas de pago tienen para las piscinas?', r: 'Tres: contado, que pagás el día de la instalación en tu domicilio, sin seña ni anticipo; tarjeta de crédito en 6 cuotas sin interés sobre el precio de lista, con el traslado aparte; o financiación propia de fábrica de 24 a 120 cuotas, sin banco, con evaluación de Admisión por videollamada.' },
+  { q: '¿Qué formas de pago tienen para las piscinas?', r: 'Tres: contado, que pagás el día de la instalación en tu domicilio; tarjeta de crédito en 6 cuotas sin interés sobre el precio de lista, con el traslado según tu localidad; o financiación propia de fábrica de 24 a 120 cuotas, con evaluación de Admisión por videollamada.' },
   { q: '¿Qué se requiere para acceder a la financiación propia?', r: 'Una videollamada de Admisión por WhatsApp: repasamos lo que hablaste con tu asesor, verificamos tu identidad con tu DNI y revisamos tu perfil crediticio. Admisión te confirma si podés acceder al plan. No pedimos garante ni pasamos por un banco, y no pedimos fotos de documentos por chat.' },
   { q: '¿Las cuotas son fijas o se ajustan?', r: 'La financiación propia de piscinas y de viviendas Wood Frame es sin interés, con ajuste por ICC (el índice oficial del costo de la construcción): la cuota que te informamos es la inicial de referencia y se actualiza con ese índice, nunca por dólar. En los combos pileta + quincho + muebles, el plan de 12 cuotas es fijo y los de 18 y 24 se ajustan por el índice de la construcción (CAC). Las 6 cuotas con tarjeta no llevan ajuste.' },
   { q: '¿Cuánto es el ingreso para empezar?', r: 'En la financiación propia de piscinas y viviendas Wood Frame el ingreso equivale a 2 cuotas del plan que elegís y se paga al inicio. En los combos, pagás 2 cuotas al firmar.' },
   { q: '¿Cuándo recibo mi piscina financiada?', r: 'Desde la cuota 3 podés pedir la entrega. El plazo y las condiciones de tu caso te los confirma Admisión en la videollamada, según tu plan.' },
   { q: '¿Cuándo recibo mi vivienda Wood Frame?', r: 'La entrega es desde los 6 meses. El plazo exacto depende del plan y de los metros cuadrados, y te lo precisa Admisión en la videollamada.' },
-  { q: '¿El traslado y la instalación están incluidos?', r: 'En la financiación propia de piscinas y de viviendas Wood Frame, sí: el traslado y la instalación están incluidos en el valor, y en Wood Frame también la platea de fundación. De contado y con tarjeta, el traslado se calcula aparte según la distancia desde nuestra planta en Zárate.' },
+  { q: '¿El traslado y la instalación están incluidos?', r: 'En la financiación propia de piscinas y de viviendas Wood Frame, sí: el traslado y la instalación están incluidos en el valor, y en Wood Frame también la platea de fundación. De contado y con tarjeta, el traslado se calcula según la distancia desde nuestra planta en Zárate.' },
   { q: '¿Se pueden financiar los módulos habitacionales?', r: 'No. Los módulos NCE de 6, 12 y 18 m² se venden de contado, con pago el día de la instalación. Si buscás una vivienda en cuotas, la opción es la línea Wood Frame llave en mano de 36, 45 o 60 m².' },
-  { q: '¿Cómo funcionan los combos pileta + quincho + muebles?', r: 'Son los combos EcoFiver × Nueva Tierra: 12 cuotas fijas, o 18 y 24 cuotas con ajuste mensual por el índice de la construcción (CAC), sin tarjeta y sin banco. El quincho y los muebles llegan en la cuota 4 (en 24 cuotas, en la 5) y la pileta al llegar a la mitad del precio combo. Mirá los precios en la página de combos.' },
+  { q: '¿Cómo funcionan los combos pileta + quincho + muebles?', r: 'Son los combos EcoFiver × Nueva Tierra: 12 cuotas fijas, o 18 y 24 cuotas con ajuste mensual por el índice de la construcción (CAC), en un plan propio de fábrica. El quincho y los muebles llegan en la cuota 4 (en 24 cuotas, en la 5) y la pileta se instala al completar el 50 % del precio combo. Mirá los precios en la página de combos.' },
 ]
 
 const PLANES = [
@@ -69,7 +69,7 @@ const PLANES = [
     cuotas: '12, 18 o 24',
     desc: (
       <>
-        <strong>Pileta, quincho y muebles en un solo plan.</strong> Combos EcoFiver × Nueva Tierra con <strong>10 % menos</strong> que la lista. Recibís por etapas: con la mitad pagada ya tenés todo en tu casa.
+        <strong>Pileta, quincho y muebles en un solo plan.</strong> Combos EcoFiver × Nueva Tierra con <strong>10 % menos</strong> que la lista. Recibís por etapas: con el 50 % abonado, el combo completo queda instalado en tu casa.
       </>
     ),
     icono: '🔗',
@@ -224,8 +224,8 @@ export default async function FinanciacionPage() {
           {[
             { icono: '🏊', titulo: 'Piscinas de fibra', detalle: 'Los 16 modelos, de 24 a 120 cuotas sin interés con ajuste por ICC. Traslado e instalación incluidos. Podés pedir la entrega desde la cuota 3.' },
             { icono: '🏡', titulo: 'Viviendas Wood Frame', detalle: 'Llave en mano de 36, 45 o 60 m², en 60 o 120 cuotas con ajuste por ICC. Traslado, instalación y platea incluidos. Entrega desde los 6 meses.' },
-            { icono: '🔗', titulo: 'Combos pileta + quincho + muebles', detalle: 'Ombú, Tala y Algarrobo: 12 cuotas fijas, o 18 y 24 con ajuste CAC. Quincho y muebles en la cuota 4, pileta con la mitad pagada.' },
-            { icono: '💳', titulo: 'Piscinas con tarjeta', detalle: '6 cuotas sin interés sobre el precio de lista de la piscina. El traslado se suma aparte. Sin evaluación de Admisión.' },
+            { icono: '🔗', titulo: 'Combos pileta + quincho + muebles', detalle: 'Ombú, Tala y Algarrobo: 12 cuotas fijas, o 18 y 24 con ajuste CAC. Quincho y muebles en la cuota 4, pileta instalada al completar el 50 %.' },
+            { icono: '💳', titulo: 'Piscinas con tarjeta', detalle: '6 cuotas sin interés sobre el precio de lista de la piscina, con tu tarjeta de crédito. El traslado se calcula según tu localidad.' },
           ].map(({ icono, titulo, detalle }) => (
             <div key={titulo} className="card-emboss shadow-3d p-5 flex flex-col gap-3">
               <span className="text-3xl">{icono}</span>

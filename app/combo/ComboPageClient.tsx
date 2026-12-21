@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import SectionTitle from '@/components/shared/SectionTitle'
-import { MessageCircle, CheckCircle, XCircle, Flame, Video, CalendarCheck, ShieldCheck, Recycle } from 'lucide-react'
+import { MessageCircle, CheckCircle, Flame, Video, CalendarCheck, ShieldCheck, Recycle } from 'lucide-react'
 import { formatPeso } from '@/lib/utils'
 
 // Combos EcoFiver × Nueva Tierra — propuesta del propietario del 15/12/2026, precios de diciembre 2026.
@@ -62,11 +62,11 @@ const QUINCHOS = [
 
 const FAQ = [
   ['¿Las cuotas son fijas?', 'En 12 cuotas, sí: son fijas. En 18 y 24 cuotas la primera es la que figura y se ajustan cada mes por el índice de la construcción (CAC).'],
-  ['¿Cuándo recibo cada cosa?', 'Nada sale en las cuotas 1 y 2. El quincho y los muebles salen juntos en la cuota 4 (en 24 cuotas, en la 5). La pileta sale al llegar a la mitad del precio combo: en ese momento ya tenés todo en tu casa y la otra mitad la seguís pagando con todo instalado.'],
+  ['¿Cuándo recibo cada cosa?', 'El quincho y los muebles se entregan juntos en la cuota 4 (en 24 cuotas, en la 5). La pileta se instala al completar el 50 % del precio combo: desde ese momento tenés pileta, quincho y muebles en tu casa y seguís con tus cuotas.'],
   ['¿Puedo recibir todo antes?', 'Sí. Si ponés la mitad del precio combo al firmar, te llevás todo ese día y el resto lo pagás en 12 cuotas fijas. Si un mes adelantás, se descuenta del final y las entregas llegan antes.'],
-  ['¿Qué incluye el quincho?', 'Es un kit de madera plástica reciclada: todas las piezas cortadas a medida, numeradas y agujereadas, con los herrajes. No incluye la chapa del techo, los perfiles de acero del techo, el cemento de los pozos ni la colocación. Se arma entre dos personas con taladro y llave.'],
-  ['¿Puedo hacer asado bajo el quincho?', 'No. La madera plástica es plástico y se derrite con el fuego: la parrilla tiene que estar separada al menos 1,5 m del quincho, nunca adentro ni pegada a un poste.'],
-  ['¿El flete está incluido?', 'La pileta incluye la instalación. El flete de la pileta se suma aparte, según la distancia desde nuestra planta de Zárate; tu asesor te lo confirma con tu localidad.'],
+  ['¿Qué incluye el quincho?', 'Es un kit de madera plástica reciclada: incluye todas las piezas cortadas a medida, numeradas y agujereadas, los herrajes, los anclajes metálicos de los postes y el manual de armado. Se arma entre dos personas con taladro y llave, y el techo se completa con chapa y perfiles de acero de cualquier corralón.'],
+  ['¿Dónde va la parrilla?', 'Afuera, a 1,5 m o más del quincho y de sus postes: la madera plástica es plástico y se cuida lejos del fuego.'],
+  ['¿Cómo se calcula el traslado?', 'La pileta incluye la instalación. El traslado se calcula según la distancia desde nuestra planta de Zárate; tu asesor te lo confirma con tu localidad.'],
   ['¿Qué piden para entrar al plan?', 'Hacemos una videollamada de Admisión por WhatsApp: repasamos lo que hablaste con tu asesor, verificamos tu identidad con el DNI y revisamos tu perfil crediticio. Admisión te confirma si podés acceder al plan. No pedimos fotos de documentos por chat.'],
   ['¿Puedo cambiar algo del combo?', 'Sí: otro tamaño de quincho, otra pileta o más muebles. Tu asesor arma el combo a medida y te confirma el precio.'],
 ]
@@ -94,7 +94,7 @@ export default function ComboPageClient() {
           </h1>
           <p className="text-eco-text-muted text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
             Pileta de fibra EcoFiver con instalación, quincho y muebles de madera plástica reciclada de Nueva Tierra.
-            Sin tarjeta y sin banco: elegís el plazo, pagás en cuotas y recibís por etapas. Al llegar a la mitad, ya tenés todo en tu casa.
+            Plan propio de fábrica: elegís el plazo, pagás en cuotas y recibís por etapas. Con el 50 % abonado, el combo completo queda instalado en tu casa.
           </p>
           <a
             href={wa('Hola! Quiero info de los combos EcoFiver × Nueva Tierra (pileta + quincho + muebles).')}
@@ -156,7 +156,7 @@ export default function ComboPageClient() {
                     </span>
                   </div>
                 ))}
-                <p className="text-eco-text-muted text-xs mt-2">Con la mitad ({formatPeso(mitad(c.combo))}) ya tenés todo en tu casa.</p>
+                <p className="text-eco-text-muted text-xs mt-2">Con el 50 % ({formatPeso(mitad(c.combo))}), el combo completo queda instalado en tu casa.</p>
               </div>
               <a
                 href={wa(`Hola! Me interesa el Combo ${c.nombre} (pileta + quincho + muebles). Precio combo ${formatPeso(c.combo)}.`)}
@@ -170,15 +170,15 @@ export default function ComboPageClient() {
           ))}
         </div>
         <p className="text-eco-text-muted text-xs text-center mt-6">
-          Precios de diciembre de 2026, sujetos a cambios. Flete de la pileta aparte según la distancia desde Zárate. El quincho es un kit para armar:
-          la chapa y los perfiles del techo se compran aparte y no incluye colocación. Plan sujeto a la evaluación de Admisión.
+          Precios de diciembre de 2026, sujetos a cambios. Traslado de la pileta según la distancia desde Zárate. Quincho en kit:
+          estructura de madera plástica con herrajes y manual de armado. Plan sujeto a la evaluación de Admisión.
         </p>
       </section>
 
       {/* Cuándo recibís cada cosa */}
       <section className="py-16 bg-eco-bg-surface border-y border-eco-border">
         <div className="max-w-5xl mx-auto px-4">
-          <SectionTitle titulo="Pagás en cuotas y recibís por etapas" subtitulo="Nada sale en las cuotas 1 y 2. Después llega todo, y la pileta al llegar a la mitad." />
+          <SectionTitle titulo="Pagás en cuotas y recibís por etapas" subtitulo="Quincho y muebles en la cuota 4, y la pileta instalada al completar el 50 %." />
           <div className="mt-10 overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
@@ -217,7 +217,7 @@ export default function ComboPageClient() {
 
       {/* Quincho */}
       <section className="py-16 max-w-5xl mx-auto px-4">
-        <SectionTitle titulo="Quincho Rústico en madera plástica" subtitulo="No se pudre, no se pinta y no lo comen las termitas. Lo fabricamos con plástico reciclado en Zárate." />
+        <SectionTitle titulo="Quincho Rústico en madera plástica" subtitulo="Resiste el agua, la humedad y las termitas, y conserva su color. Lo fabricamos con plástico reciclado en Zárate." />
         <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4">
           {QUINCHOS.map((q) => (
             <div key={q.n} className="card-premium p-5">
@@ -241,11 +241,11 @@ export default function ComboPageClient() {
             ))}
           </div>
           <div className="card-premium p-6">
-            <h3 className="font-bold text-eco-text mb-3" style={{ fontFamily: 'var(--font-display)' }}>Qué va aparte</h3>
-            {['Chapa del techo y perfiles de acero (corralón)', 'Cemento para los dados de los pozos', 'Colocación'].map((t) => (
-              <p key={t} className="flex gap-2 text-sm text-eco-text-muted py-0.5"><XCircle className="w-4 h-4 text-eco-text-muted flex-shrink-0 mt-0.5" />{t}</p>
+            <h3 className="font-bold text-eco-text mb-3" style={{ fontFamily: 'var(--font-display)' }}>Cómo se arma</h3>
+            {['Entre dos personas, con taladro y llave', 'Postes sobre anclaje metálico y dado de hormigón', 'Techo a una caída, con aleros de 40 y 30 cm'].map((t) => (
+              <p key={t} className="flex gap-2 text-sm text-eco-text-muted py-0.5"><CheckCircle className="w-4 h-4 text-eco-green flex-shrink-0 mt-0.5" />{t}</p>
             ))}
-            <p className="flex gap-2 text-sm text-eco-text mt-3"><Flame className="w-4 h-4 text-orange-400 flex-shrink-0 mt-0.5" />La parrilla va separada al menos 1,5 m del quincho: es plástico.</p>
+            <p className="flex gap-2 text-sm text-eco-text mt-3"><Flame className="w-4 h-4 text-orange-400 flex-shrink-0 mt-0.5" />Ubicá la parrilla afuera, a 1,5 m o más del quincho.</p>
           </div>
         </div>
       </section>

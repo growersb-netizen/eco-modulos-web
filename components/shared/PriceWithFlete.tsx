@@ -116,7 +116,7 @@ export default function PriceWithFlete({ precioContado, tipoProducto, incluidos,
           <div className="text-eco-text-muted text-xs mt-3 space-y-1">
             {precioLista ? (
               <p>
-                Con tarjeta: <strong className="text-eco-text">6 cuotas sin interés de {formatPeso(Math.round(precioLista / 6))}</strong> (precio de lista {formatPeso(precioLista)}, traslado aparte).
+                Con tarjeta: <strong className="text-eco-text">6 cuotas sin interés de {formatPeso(Math.round(precioLista / 6))}</strong> (precio de lista {formatPeso(precioLista)}; traslado según tu localidad).
               </p>
             ) : null}
             <p>

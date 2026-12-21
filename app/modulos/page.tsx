@@ -68,7 +68,7 @@ const FAQ = [
   },
   {
     q: '¿Cuándo y cómo pago?',
-    r: 'Los módulos se venden de contado. Pagás el total el día de la instalación, en tu domicilio, en efectivo o transferencia, cuando el equipo termina. No te pedimos seña ni anticipo.',
+    r: 'Los módulos se venden de contado. Pagás el total el día de la instalación, en tu domicilio, en efectivo o transferencia, cuando el equipo termina la instalación.',
   },
   {
     q: '¿Qué está incluido en el módulo?',
