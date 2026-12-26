@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
+import { esModuloVigente } from '@/lib/modulos-vigentes'
 
 export const revalidate = 0
 
@@ -8,5 +9,6 @@ export async function GET() {
     where: { activo: true },
     orderBy: { orden: 'asc' },
   })
-  return NextResponse.json(modulos)
+  // Solo 6, 12 y 18 m²: los mismos módulos que ofrecen los asesores.
+  return NextResponse.json(modulos.filter((m) => esModuloVigente(m.medida)))
 }

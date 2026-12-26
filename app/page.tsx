@@ -8,6 +8,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { MessageCircle, Shield, Truck, Wrench, Award, Star, ArrowRight } from 'lucide-react'
 import type { Metadata } from 'next'
+import { esModuloVigente } from '@/lib/modulos-vigentes'
 
 export const revalidate = 0
 
@@ -36,12 +37,12 @@ export const metadata: Metadata = {
 export default async function HomePage() {
   const [obras, testimonios, piscinasDestacadas, modulosDestacados] = await Promise.all([
     prisma.obra.findMany({ where: { activo: true }, take: 6, orderBy: { creadoEn: 'desc' } }),
-    prisma.testimonio.findMany({ where: { activo: true }, take: 3, orderBy: { orden: 'asc' } }),
+    Promise.resolve([]),
     prisma.piscina.findMany({ where: { activo: true }, orderBy: [{ destacada: 'desc' }, { orden: 'asc' }], take: 6 }),
-    prisma.modulo.findMany({ where: { activo: true }, orderBy: { orden: 'asc' }, take: 5 }),
+    prisma.modulo.findMany({ where: { activo: true }, orderBy: { orden: 'asc' } }),
   ])
 
-  const waLink = 'https://wa.me/5491126036495?text=' + encodeURIComponent('Hola, me interesa consultar por módulos y piscinas')
+  const waLink = 'https://wa.me/5491168733406?text=' + encodeURIComponent('Hola, me interesa consultar por módulos y piscinas')
 
   const piscinas = piscinasDestacadas.map(p => ({
     id: p.id,
@@ -51,7 +52,7 @@ export default async function HomePage() {
     imagen: p.imagen,
   }))
 
-  const modulos = modulosDestacados.map(m => ({
+  const modulos = modulosDestacados.filter(m => esModuloVigente(m.medida)).map(m => ({
     id: m.id,
     nombre: m.nombre,
     medida: m.medida,
@@ -115,7 +116,7 @@ export default async function HomePage() {
               {
                 n: '03',
                 titulo: 'Instalación en su terreno',
-                desc: <><strong>Contado</strong>: entrega e instalación <strong>de forma inmediata</strong>. <strong>Financiado</strong>: el plazo se acuerda al confirmar el pedido.</>,
+                desc: <><strong>Contado</strong>: entrega e instalación <strong>de forma inmediata</strong>. <strong>Financiado</strong>: Admisión confirma tu plan y el plazo de entrega en una videollamada.</>,
               },
             ].map((paso, i) => (
               <div key={paso.n} className="flex gap-5">
@@ -189,29 +190,7 @@ export default async function HomePage() {
       {/* ═══════════════════════════════════════════
           TESTIMONIOS
       ════════════════════════════════════════════ */}
-      {testimonios.length > 0 && (
-        <section className="py-24 bg-eco-bg">
-          <div className="max-w-7xl mx-auto px-4">
-            <SectionTitle titulo="Lo que dicen nuestros clientes" badge="Testimonios" />
-            <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
-              {testimonios.map((t) => (
-                <div key={t.id} className="card-premium p-6 flex flex-col gap-4">
-                  <div className="flex gap-0.5">
-                    {Array.from({ length: t.estrellas }).map((_, i) => (
-                      <Star key={i} className="w-4 h-4 text-yellow-400 fill-yellow-400" />
-                    ))}
-                  </div>
-                  <p className="text-eco-text text-sm leading-relaxed flex-1">"{t.texto}"</p>
-                  <div className="border-t border-eco-border pt-4">
-                    <p className="text-eco-text font-semibold text-sm">{t.nombre}</p>
-                    <p className="text-eco-text-muted text-xs mt-0.5">{t.localidad} · {t.producto}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      
 
       {/* ═══════════════════════════════════════════
           POR QUÉ ELEGIRNOS
@@ -222,8 +201,8 @@ export default async function HomePage() {
           <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {[
               { icon: Wrench, titulo: 'Fabricación propia', desc: <>Planta de <strong>7.000 m²</strong> en Zárate. Controlamos <strong>todo el proceso productivo</strong>.</> },
-              { icon: Shield, titulo: 'Financiación directa', desc: <><strong>Sin banco ni garante</strong>. Piscinas con <strong>cuota fija</strong>; módulos y combos hasta <strong>120 cuotas</strong> ajustadas por ICC.</> },
-              { icon: Truck, titulo: 'Instalación inmediata', desc: <><strong>Stock disponible</strong>. Módulos y piscinas <strong>instalados en el día</strong>. Logística propia.</> },
+              { icon: Shield, titulo: 'Financiación directa', desc: <><strong>Sin banco ni garante</strong>. Piscinas de <strong>24 a 120 cuotas</strong>, viviendas Wood Frame en <strong>60 o 120 cuotas</strong> (sin interés, con ajuste por ICC) y combos pileta + quincho en <strong>12, 18 o 24 cuotas</strong>.</> },
+              { icon: Truck, titulo: 'Instalación inmediata', desc: <><strong>Stock disponible</strong>. De contado, módulos de hasta 18 m² y piscinas <strong>instalados en el día</strong>. Logística propia.</> },
               { icon: Award, titulo: 'Respaldo cooperativo', desc: <>Cooperativa INAES · CUIT 30-71807393-2 · <strong>Más de 15 años</strong> de trayectoria.</> },
             ].map(({ icon: Icon, titulo, desc }) => (
               <div key={titulo} className="flex flex-col items-start gap-4">
@@ -260,7 +239,7 @@ export default async function HomePage() {
             ¿Tiene un proyecto en mente?
           </h2>
           <p className="text-lg text-white/60 mb-10 leading-relaxed">
-            Contáctenos sin compromiso. Financiación directa <strong className="text-white">sin banco</strong>: piscinas con <strong className="text-white">cuota fija</strong>, módulos y combos hasta <strong className="text-white">120 cuotas</strong> ajustadas por ICC.
+            Contáctenos sin compromiso. Financiación directa <strong className="text-white">sin banco</strong>: piscinas de <strong className="text-white">24 a 120 cuotas</strong>, viviendas Wood Frame en <strong className="text-white">60 o 120 cuotas</strong> y combos pileta + quincho en <strong className="text-white">12, 18 o 24 cuotas</strong>. Piscinas también en 6 cuotas sin interés con tarjeta.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a

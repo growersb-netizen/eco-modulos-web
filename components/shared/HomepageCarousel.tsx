@@ -6,6 +6,7 @@ import Image from 'next/image'
 import { ArrowRight, MapPin } from 'lucide-react'
 import {
   getUbicacion,
+  ubicacionConFlete,
   calcularFlete,
   getTipoPiscina,
   getTipoModulo,
@@ -33,8 +34,8 @@ export default function HomepageCarousel({ piscinas, modulos }: Props) {
   const [ubicacion, setUbicacion] = useState<UbicacionGuardada | null>(null)
 
   useEffect(() => {
-    setUbicacion(getUbicacion())
-    const handler = () => setUbicacion(getUbicacion())
+    setUbicacion(ubicacionConFlete(getUbicacion()))
+    const handler = () => setUbicacion(ubicacionConFlete(getUbicacion()))
     window.addEventListener('ecofiver-location-change', handler)
     return () => window.removeEventListener('ecofiver-location-change', handler)
   }, [])
@@ -222,7 +223,7 @@ export default function HomepageCarousel({ piscinas, modulos }: Props) {
         {modulos.length > 0 && (
           <div>
             <div className="px-4 flex items-center justify-between mb-3">
-              <p className="text-xs font-bold uppercase tracking-widest text-eco-text-muted">🏠 Módulos Wood Frame</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-eco-text-muted">🏠 Módulos habitacionales</p>
               <Link href="/modulos" className="text-xs font-semibold text-eco-green hover:underline">
                 Ver todos →
               </Link>

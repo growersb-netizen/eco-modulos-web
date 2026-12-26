@@ -5,9 +5,10 @@ import { X, Video, Phone, Mail, User, Clock, MessageSquare, CheckCircle, Externa
 import { cn } from '@/lib/utils'
 
 const PRODUCTOS = [
-  { value: 'modulo', label: '🏠 Módulo habitacional / Vivienda modular', sub: 'De 6 a 72 m², tecnología Wood Frame' },
-  { value: 'piscina', label: '🏊 Piscina de fibra de vidrio', sub: '16 modelos, instalación en días' },
-  { value: 'combo', label: '🏠🏊 Combo módulo + piscina', sub: 'Un solo plan de financiación' },
+  { value: 'vivienda', label: '🏠 Vivienda Wood Frame en cuotas', sub: '36, 45 o 60 m² llave en mano, en 60 o 120 cuotas' },
+  { value: 'piscina', label: '🏊 Piscina de fibra de vidrio', sub: '16 modelos, de contado, con tarjeta o de 24 a 120 cuotas' },
+  { value: 'combo', label: '🔥🏊 Combo pileta + quincho + muebles', sub: 'Ombú, Tala o Algarrobo, en 12, 18 o 24 cuotas' },
+  { value: 'modulo', label: '🏠 Módulo habitacional', sub: '6, 12 o 18 m², de contado, instalado en el día' },
   { value: 'otro', label: '📋 Evaluación general / tengo dudas', sub: 'Hablemos sin compromiso' },
 ]
 
@@ -83,7 +84,7 @@ export default function VideoCallModal({ isOpen, onClose, productoDefault }: Vid
     }
   }
 
-  const waLink = `https://wa.me/5491126036495?text=${encodeURIComponent('Hola, quiero agendar una videollamada gratuita para evaluar ' + (PRODUCTOS.find((p) => p.value === form.producto)?.label || 'un producto') + '.')}`
+  const waLink = `https://wa.me/5491168733406?text=${encodeURIComponent('Hola, quiero agendar una videollamada gratuita para evaluar ' + (PRODUCTOS.find((p) => p.value === form.producto)?.label || 'un producto') + '.')}`
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">

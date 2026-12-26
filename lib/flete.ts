@@ -290,7 +290,7 @@ export const CIUDADES: Ciudad[] = [
 export type TipoProducto = 'modulo_18' | 'modulo' | 'piscina_grande' | 'piscina'
 
 const TARIFAS: Record<TipoProducto, number> = {
-  modulo_18:    4000,
+  modulo_18:    3000,  // misma tarifa general que usan los asesores para módulos
   modulo:       3000,
   piscina_grande: 5000,
   piscina:      3000,
@@ -319,6 +319,25 @@ export const LOCATION_KEY = 'ecofiver_location'
 export interface UbicacionGuardada {
   ciudad: string
   km: number
+  /** En el norte el traslado sale de Zárate o del centro de distribución de Lules (Tucumán), el más cercano: se cotiza por WhatsApp. */
+  consultar?: boolean
+}
+
+/** Provincias donde Lules (Tucumán) puede quedar más cerca que Zárate. Mismo criterio que usan los asesores. */
+export const PROVINCIAS_LULES = ['Tucumán', 'Santiago del Estero', 'Salta', 'Jujuy', 'Catamarca', 'La Rioja', 'Chaco', 'Formosa', 'Córdoba']
+
+const normalizar = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
+
+export function saleDeLules(provincia: string): boolean {
+  const p = normalizar(provincia)
+  return PROVINCIAS_LULES.some((x) => normalizar(x) === p)
+}
+
+/** Ubicación con precio de traslado calculable desde la web (null si no hay ubicación o si se cotiza por WhatsApp). */
+export function ubicacionConFlete(u: UbicacionGuardada | null): UbicacionGuardada | null {
+  if (!u) return null
+  const prov = u.ciudad.split(',').pop() || ''
+  return u.consultar || saleDeLules(prov) ? null : u
 }
 
 export function getUbicacion(): UbicacionGuardada | null {

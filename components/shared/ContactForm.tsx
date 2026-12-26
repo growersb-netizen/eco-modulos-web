@@ -98,9 +98,10 @@ export default function ContactForm() {
         <div>
           <select {...register('producto_interes')} className={inputClass}>
             <option value="">¿Qué le interesa? *</option>
-            <option value="modulo">Módulo habitacional</option>
+            <option value="modulo">Módulo habitacional (contado)</option>
+            <option value="vivienda">Vivienda Wood Frame en cuotas</option>
             <option value="piscina">Piscina de fibra</option>
-            <option value="combo">Combo Módulo + Piscina</option>
+            <option value="combo">Combo Pileta + Quincho + Muebles</option>
             <option value="otro">Otro</option>
           </select>
           {errors.producto_interes && <p className="text-red-400 text-xs mt-1">{errors.producto_interes.message}</p>}
@@ -108,9 +109,9 @@ export default function ContactForm() {
         <div>
           <select {...register('plan_pago')} className={inputClass}>
             <option value="">Plan de pago (opcional)</option>
-            <option value="contado">Contado / liquidación</option>
-            <option value="financiado">Financiado hasta 36 cuotas</option>
-            <option value="pmi">Plan PMI hasta 120 cuotas</option>
+            <option value="contado">Contado (pagás el día de la instalación)</option>
+            <option value="tarjeta">Tarjeta: 6 cuotas sin interés (piscinas)</option>
+            <option value="financiado">Financiación propia de 24 a 120 cuotas</option>
           </select>
         </div>
       </div>

@@ -2,8 +2,9 @@
 
 import { useState, useEffect } from 'react'
 import { MapPin, Clock, CheckCircle } from 'lucide-react'
+import Link from 'next/link'
 import { formatPeso } from '@/lib/utils'
-import { getUbicacion, calcularFlete, clearUbicacion, type TipoProducto, type UbicacionGuardada } from '@/lib/flete'
+import { getUbicacion, calcularFlete, clearUbicacion, ubicacionConFlete, type TipoProducto, type UbicacionGuardada } from '@/lib/flete'
 
 function getMsUntilMidnight(): number {
   const now = new Date()
@@ -29,14 +30,23 @@ interface Props {
   precioContado: number
   tipoProducto: TipoProducto
   incluidos: string[]
+  /** Precio de lista de la piscina: con tarjeta se paga en 6 cuotas sin interés sobre este valor. */
+  precioLista?: number
 }
 
-export default function PriceWithFlete({ precioContado, tipoProducto, incluidos }: Props) {
+export default function PriceWithFlete({ precioContado, tipoProducto, incluidos, precioLista }: Props) {
+  const esModulo = tipoProducto === 'modulo' || tipoProducto === 'modulo_18'
   const [ubicacion, setUbicacion] = useState<UbicacionGuardada | null>(null)
+  const [ciudadNorte, setCiudadNorte] = useState<string | null>(null)
 
   useEffect(() => {
-    setUbicacion(getUbicacion())
-    const handler = () => setUbicacion(getUbicacion())
+    const leer = () => {
+      const u = getUbicacion()
+      setUbicacion(ubicacionConFlete(u))
+      setCiudadNorte(u && !ubicacionConFlete(u) ? u.ciudad : null)
+    }
+    leer()
+    const handler = leer
     window.addEventListener('ecofiver-location-change', handler)
     return () => window.removeEventListener('ecofiver-location-change', handler)
   }, [])
@@ -92,20 +102,48 @@ export default function PriceWithFlete({ precioContado, tipoProducto, incluidos 
             <p className="text-4xl font-extrabold text-eco-green leading-none" style={{ fontFamily: 'var(--font-display)' }}>
               {formatPeso(precioContado)}
             </p>
-            <button
-              onClick={handleSetCity}
-              className="flex items-center gap-1 text-eco-teal text-xs mt-2 hover:text-eco-teal-light transition-colors"
-            >
-              <MapPin className="w-3 h-3" />
-              <span className="underline">Ingresá tu localidad para ver el precio personalizado →</span>
-            </button>
+            {ciudadNorte ? (
+              <div className="text-eco-text-muted text-xs mt-2 space-y-1">
+                <p>
+                  Para {ciudadNorte}, el traslado sale de nuestra planta de Zárate o de nuestro centro de distribución de Lules (Tucumán), el que te quede más cerca. Te lo cotizamos por WhatsApp.
+                </p>
+                <button onClick={handleCambiar} className="flex items-center gap-1 hover:text-eco-teal transition-colors">
+                  <MapPin className="w-3 h-3" />
+                  <span className="underline">cambiar ciudad</span>
+                </button>
+              </div>
+            ) : (
+              <button
+                onClick={handleSetCity}
+                className="flex items-center gap-1 text-eco-teal text-xs mt-2 hover:text-eco-teal-light transition-colors"
+              >
+                <MapPin className="w-3 h-3" />
+                <span className="underline">Ingresá tu localidad para ver el precio personalizado →</span>
+              </button>
+            )}
           </>
         )}
-        <p className="text-eco-text-muted text-xs mt-3">
-          <a href="/financiacion" className="text-eco-teal font-semibold hover:underline">
-            También disponible en cuotas →
-          </a>
-        </p>
+        {esModulo ? (
+          <p className="text-eco-text-muted text-xs mt-3">
+            Los módulos se venden de contado. ¿Buscás una vivienda en cuotas?{' '}
+            <Link href="/modulos#wood-frame" className="text-eco-teal font-semibold hover:underline">
+              Mirá las viviendas Wood Frame →
+            </Link>
+          </p>
+        ) : (
+          <div className="text-eco-text-muted text-xs mt-3 space-y-1">
+            {precioLista ? (
+              <p>
+                Con tarjeta: <strong className="text-eco-text">6 cuotas sin interés de {formatPeso(Math.round(precioLista / 6))}</strong> (precio de lista {formatPeso(precioLista)}; traslado según tu localidad).
+              </p>
+            ) : null}
+            <p>
+              <a href="/financiacion" className="text-eco-teal font-semibold hover:underline">
+                O financiación propia de 24 a 120 cuotas, sin banco →
+              </a>
+            </p>
+          </div>
+        )}
       </div>
 
       {/* Value stack */}
@@ -121,7 +159,7 @@ export default function PriceWithFlete({ precioContado, tipoProducto, incluidos 
           <div className="flex items-start gap-2">
             <CheckCircle className="w-4 h-4 text-eco-green flex-shrink-0 mt-0.5" />
             <span className="text-eco-text text-sm font-semibold">
-              {ubicacion ? `Envío a domicilio incluido (${ubicacion.ciudad})` : 'Envío a domicilio incluido al precio'}
+              {ubicacion ? `Envío a domicilio incluido (${ubicacion.ciudad})` : ciudadNorte ? 'Traslado desde Zárate o Lules, el más cercano a tu localidad' : 'Envío a domicilio incluido al precio'}
             </span>
           </div>
         </div>

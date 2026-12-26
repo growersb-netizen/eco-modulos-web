@@ -8,7 +8,7 @@ import { formatPeso } from '@/lib/utils'
 import { buildWhatsAppLink } from '@/lib/whatsapp'
 import { cn } from '@/lib/utils'
 import {
-  getUbicacion, calcularFlete, clearUbicacion,
+  getUbicacion, calcularFlete, clearUbicacion, ubicacionConFlete,
   getTipoModulo, getTipoPiscina,
   type UbicacionGuardada,
 } from '@/lib/flete'
@@ -55,8 +55,8 @@ export default function ProductCard({
   const [ubicacion, setUbicacion] = useState<UbicacionGuardada | null>(null)
 
   useEffect(() => {
-    setUbicacion(getUbicacion())
-    const handler = () => setUbicacion(getUbicacion())
+    setUbicacion(ubicacionConFlete(getUbicacion()))
+    const handler = () => setUbicacion(ubicacionConFlete(getUbicacion()))
     window.addEventListener('ecofiver-location-change', handler)
     return () => window.removeEventListener('ecofiver-location-change', handler)
   }, [])
@@ -110,7 +110,7 @@ export default function ProductCard({
               </svg>
             )}
             <p className="text-eco-green text-xs font-semibold uppercase tracking-widest opacity-50 mt-2 relative z-10">
-              {tipo === 'modulo' ? 'Módulo Wood Frame' : 'Fibra de vidrio'}
+              {tipo === 'modulo' ? 'Módulo · Obra Blanca' : 'Fibra de vidrio'}
             </p>
           </div>
         )}

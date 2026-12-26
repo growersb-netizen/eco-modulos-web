@@ -9,6 +9,7 @@ import PriceWithFlete from '@/components/shared/PriceWithFlete'
 import { getTipoModulo } from '@/lib/flete'
 import type { Metadata } from 'next'
 import { formatPeso } from '@/lib/utils'
+import { esModuloVigente } from '@/lib/modulos-vigentes'
 
 export const revalidate = 0
 
@@ -20,23 +21,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!m) return {}
   return {
     title: `${m.nombre} — Módulo Habitacional | EcoFiver`,
-    description: `Reservá tu ${m.nombre} (${m.medida}). ${formatPeso(m.precio_contado)} al contado. Llave en mano con terminaciones.`,
+    description: `Reservá tu ${m.nombre} (${m.medida}). ${formatPeso(m.precio_contado)} al contado, en Obra Blanca, instalado en el día.`,
   }
 }
 
 const INCLUIDOS_MODULO = [
-  'Módulo Wood Frame terminado',
-  'Baño completo operativo (incluido desde 12 m²)',
-  'Kitchenette con mesada y muebles (incluida desde 18 m²)',
-  'Instalación eléctrica y sanitaria interna',
-  'Obra Blanca terminada',
-  'Instalación en el día (módulos hasta 18 m²)',
+  'Módulo terminado en Obra Blanca',
+  'Interior blanqueado y exterior terminado',
+  'Instalaciones listas: vos elegís artefactos y griferías',
+  'Montaje en seco, sin obra ni escombros',
+  'Entrega y montaje en el día',
+  'Garantía de fábrica 10 años',
 ]
 
 export default async function ModuloDetallePage({ params }: Props) {
   const { id } = await params
   const m = await prisma.modulo.findUnique({ where: { id, activo: true } })
-  if (!m) notFound()
+  if (!m || !esModuloVigente(m.medida)) notFound()
 
   const tipoProducto = getTipoModulo(m.medida)
 
@@ -77,9 +78,10 @@ export default async function ModuloDetallePage({ params }: Props) {
               )}
 
               <p className="text-eco-text-muted text-xs">
-                <a href="/financiacion" className="text-eco-teal font-semibold hover:underline">
-                  También disponible en planes de financiación hasta 120 cuotas →
-                </a>
+                Los módulos se venden de contado.{' '}
+                <Link href="/modulos#wood-frame" className="text-eco-teal font-semibold hover:underline">
+                  ¿Querés tu vivienda en cuotas? Mirá las viviendas Wood Frame →
+                </Link>
               </p>
             </div>
           </div>

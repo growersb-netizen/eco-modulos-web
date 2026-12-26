@@ -78,7 +78,7 @@ export default async function PiscinaDetallePage({ params }: Props) {
 
               <p className="text-eco-text-muted text-xs">
                 <a href="/financiacion" className="text-eco-teal font-semibold hover:underline">
-                  También disponible en planes de financiación →
+                  También con tarjeta en 6 cuotas sin interés o con financiación propia de 24 a 120 cuotas →
                 </a>
               </p>
             </div>
@@ -89,6 +89,7 @@ export default async function PiscinaDetallePage({ params }: Props) {
             <div className="sticky top-28 space-y-6">
               <PriceWithFlete
                 precioContado={p.precio_contado}
+                precioLista={p.precio_lista}
                 tipoProducto={tipoProducto}
                 incluidos={INCLUIDOS_PISCINA}
               />

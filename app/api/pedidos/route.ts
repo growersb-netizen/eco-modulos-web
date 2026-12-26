@@ -25,7 +25,7 @@ const schema = z.object({
   codigoPostal:     z.string().min(4),
 
   fechaInstalacion: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  formaPago:        z.enum(['efectivo', 'transferencia', 'consultar_financiacion']),
+  formaPago:        z.enum(['efectivo', 'transferencia', 'tarjeta', 'consultar_financiacion']),
   notas:            z.string().optional(),
 
   dejaSeña:         z.boolean().default(false),
@@ -36,6 +36,7 @@ async function syncCRM(data: z.infer<typeof schema>, pedidoId: string) {
   const formaPagoLabel: Record<string, string> = {
     efectivo:                 'Efectivo en domicilio',
     transferencia:            'Transferencia bancaria',
+    tarjeta:                  'Tarjeta 6 cuotas sin interés (precio de lista)',
     consultar_financiacion:   'Consultar financiación',
   }
   try {

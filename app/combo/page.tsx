@@ -2,19 +2,19 @@ import type { Metadata } from 'next'
 import ComboPageClient from './ComboPageClient'
 
 export const metadata: Metadata = {
-  title: 'Combos Vivienda + Piscina | Promo Octubre 2026 | EcoFiver',
-  description: '4 combos cerrados de vivienda modular + piscina de fibra con precio promocional de octubre. Instalación eléctrica, baños, bordes atérmicos y flete incluidos. Financiación directa hasta 120 cuotas, sin banco ni garante.',
+  title: 'Combos Pileta + Quincho + Muebles en cuotas | EcoFiver × Nueva Tierra',
+  description: 'Pileta de fibra EcoFiver con instalación, quincho de madera plástica reciclada y muebles Nueva Tierra. 12 cuotas fijas o 18 y 24 con ajuste CAC, en un plan propio de fábrica. Recibís por etapas: con el 50 % abonado, el combo completo queda instalado.',
   keywords: [
-    'combo vivienda piscina octubre',
-    'vivienda modular con piscina argentina',
-    'casa modular y piscina precio',
-    'combo módulo piscina financiación',
-    'piscina y vivienda en cuotas sin banco',
+    'combo pileta quincho cuotas',
+    'pileta de fibra en cuotas sin tarjeta',
+    'quincho madera plástica reciclada',
+    'muebles de exterior madera plástica',
+    'pileta y quincho financiado',
   ],
   alternates: { canonical: 'https://ecomodulosypiscinas.com.ar/combo' },
   openGraph: {
-    title: 'Combos Vivienda + Piscina | Promo Octubre | EcoFiver',
-    description: '4 combos cerrados de vivienda modular + piscina. Instalación eléctrica, baños, bordes atérmicos y flete incluidos. Hasta 120 cuotas sin banco.',
+    title: 'Tu patio completo en cuotas | EcoFiver × Nueva Tierra',
+    description: 'Pileta + quincho + muebles. 12 cuotas fijas en un plan propio de fábrica. Recibís por etapas.',
     url: 'https://ecomodulosypiscinas.com.ar/combo',
   },
 }
