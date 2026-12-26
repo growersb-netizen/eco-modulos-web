@@ -6,6 +6,7 @@ import Image from 'next/image'
 import { ArrowRight, MapPin } from 'lucide-react'
 import {
   getUbicacion,
+  ubicacionConFlete,
   calcularFlete,
   getTipoPiscina,
   getTipoModulo,
@@ -33,8 +34,8 @@ export default function HomepageCarousel({ piscinas, modulos }: Props) {
   const [ubicacion, setUbicacion] = useState<UbicacionGuardada | null>(null)
 
   useEffect(() => {
-    setUbicacion(getUbicacion())
-    const handler = () => setUbicacion(getUbicacion())
+    setUbicacion(ubicacionConFlete(getUbicacion()))
+    const handler = () => setUbicacion(ubicacionConFlete(getUbicacion()))
     window.addEventListener('ecofiver-location-change', handler)
     return () => window.removeEventListener('ecofiver-location-change', handler)
   }, [])

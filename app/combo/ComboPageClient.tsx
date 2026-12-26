@@ -63,10 +63,10 @@ const QUINCHOS = [
 const FAQ = [
   ['¿Las cuotas son fijas?', 'En 12 cuotas, sí: son fijas. En 18 y 24 cuotas la primera es la que figura y se ajustan cada mes por el índice de la construcción (CAC).'],
   ['¿Cuándo recibo cada cosa?', 'El quincho y los muebles se entregan juntos en la cuota 4 (en 24 cuotas, en la 5). La pileta se instala al completar el 50 % del precio combo: desde ese momento tenés pileta, quincho y muebles en tu casa y seguís con tus cuotas.'],
-  ['¿Puedo recibir todo antes?', 'Sí. Si ponés la mitad del precio combo al firmar, te llevás todo ese día y el resto lo pagás en 12 cuotas fijas. Si un mes adelantás, se descuenta del final y las entregas llegan antes.'],
+  ['¿Puedo recibir todo antes?', 'Sí. Con la mitad del precio combo al firmar, coordinamos la entrega del quincho, los muebles y la instalación de la pileta, y el resto lo abonás en 12 cuotas fijas. Si un mes adelantás, se descuenta del final y las entregas llegan antes.'],
   ['¿Qué incluye el quincho?', 'Es un kit de madera plástica reciclada: incluye todas las piezas cortadas a medida, numeradas y agujereadas, los herrajes, los anclajes metálicos de los postes y el manual de armado. Se arma entre dos personas con taladro y llave, y el techo se completa con chapa y perfiles de acero de cualquier corralón.'],
   ['¿Dónde va la parrilla?', 'Afuera, a 1,5 m o más del quincho y de sus postes: la madera plástica es plástico y se cuida lejos del fuego.'],
-  ['¿Cómo se calcula el traslado?', 'La pileta incluye la instalación. El traslado se calcula según la distancia desde nuestra planta de Zárate; tu asesor te lo confirma con tu localidad.'],
+  ['¿Cómo se calcula el traslado?', 'La pileta incluye la instalación. El traslado sale de nuestra planta de Zárate o de nuestro centro de distribución de Lules (Tucumán), el que te quede más cerca; tu asesor te lo confirma con tu localidad.'],
   ['¿Qué piden para entrar al plan?', 'Hacemos una videollamada de Admisión por WhatsApp: repasamos lo que hablaste con tu asesor, verificamos tu identidad con el DNI y revisamos tu perfil crediticio. Admisión te confirma si podés acceder al plan. No pedimos fotos de documentos por chat.'],
   ['¿Puedo cambiar algo del combo?', 'Sí: otro tamaño de quincho, otra pileta o más muebles. Tu asesor arma el combo a medida y te confirma el precio.'],
 ]
@@ -170,7 +170,7 @@ export default function ComboPageClient() {
           ))}
         </div>
         <p className="text-eco-text-muted text-xs text-center mt-6">
-          Precios de diciembre de 2026, sujetos a cambios. Traslado de la pileta según la distancia desde Zárate. Quincho en kit:
+          Precios de diciembre de 2026, sujetos a cambios. Traslado de la pileta desde Zárate o Lules (Tucumán), el más cercano a tu localidad. Quincho en kit:
           estructura de madera plástica con herrajes y manual de armado. Plan sujeto a la evaluación de Admisión.
         </p>
       </section>
@@ -178,7 +178,7 @@ export default function ComboPageClient() {
       {/* Cuándo recibís cada cosa */}
       <section className="py-16 bg-eco-bg-surface border-y border-eco-border">
         <div className="max-w-5xl mx-auto px-4">
-          <SectionTitle titulo="Pagás en cuotas y recibís por etapas" subtitulo="Quincho y muebles en la cuota 4, y la pileta instalada al completar el 50 %." />
+          <SectionTitle titulo="Pagás en cuotas y recibís por etapas" subtitulo="Quincho y muebles en la cuota 4 (en 24 cuotas, en la 5), y la pileta instalada al completar el 50 %." />
           <div className="mt-10 overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
@@ -208,7 +208,7 @@ export default function ComboPageClient() {
               <div key={c.nombre} className="card-premium p-5 text-center">
                 <p className="text-eco-text-muted text-xs uppercase tracking-widest">Combo {c.nombre} · la mitad al firmar</p>
                 <p className="text-2xl font-extrabold text-eco-teal mt-1" style={{ fontFamily: 'var(--font-display)' }}>{formatPeso(mitad(c.combo))}</p>
-                <p className="text-eco-text-muted text-sm">y te llevás todo ese día; el resto en 12 cuotas fijas de {formatPeso(cuota(mitad(c.combo), 12))}</p>
+                <p className="text-eco-text-muted text-sm">y coordinamos la entrega del combo completo; el resto en 12 cuotas fijas de {formatPeso(cuota(mitad(c.combo), 12))}</p>
               </div>
             ))}
           </div>

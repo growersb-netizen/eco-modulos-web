@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
 }
 
-const WA_PISCINAS = 'https://wa.me/5491126036495?text=' + encodeURIComponent('Hola, quiero reservar una piscina. ¿Cuál es la disponibilidad para instalación?')
+const WA_PISCINAS = 'https://wa.me/5491168733406?text=' + encodeURIComponent('Hola, quiero reservar una piscina. ¿Cuál es la disponibilidad para instalación?')
 
 const SLIDES: PageSlide[] = [
   {

@@ -37,12 +37,12 @@ export const metadata: Metadata = {
 export default async function HomePage() {
   const [obras, testimonios, piscinasDestacadas, modulosDestacados] = await Promise.all([
     prisma.obra.findMany({ where: { activo: true }, take: 6, orderBy: { creadoEn: 'desc' } }),
-    prisma.testimonio.findMany({ where: { activo: true }, take: 3, orderBy: { orden: 'asc' } }),
+    Promise.resolve([]),
     prisma.piscina.findMany({ where: { activo: true }, orderBy: [{ destacada: 'desc' }, { orden: 'asc' }], take: 6 }),
     prisma.modulo.findMany({ where: { activo: true }, orderBy: { orden: 'asc' } }),
   ])
 
-  const waLink = 'https://wa.me/5491126036495?text=' + encodeURIComponent('Hola, me interesa consultar por módulos y piscinas')
+  const waLink = 'https://wa.me/5491168733406?text=' + encodeURIComponent('Hola, me interesa consultar por módulos y piscinas')
 
   const piscinas = piscinasDestacadas.map(p => ({
     id: p.id,
@@ -190,29 +190,7 @@ export default async function HomePage() {
       {/* ═══════════════════════════════════════════
           TESTIMONIOS
       ════════════════════════════════════════════ */}
-      {testimonios.length > 0 && (
-        <section className="py-24 bg-eco-bg">
-          <div className="max-w-7xl mx-auto px-4">
-            <SectionTitle titulo="Lo que dicen nuestros clientes" badge="Testimonios" />
-            <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
-              {testimonios.map((t) => (
-                <div key={t.id} className="card-premium p-6 flex flex-col gap-4">
-                  <div className="flex gap-0.5">
-                    {Array.from({ length: t.estrellas }).map((_, i) => (
-                      <Star key={i} className="w-4 h-4 text-yellow-400 fill-yellow-400" />
-                    ))}
-                  </div>
-                  <p className="text-eco-text text-sm leading-relaxed flex-1">"{t.texto}"</p>
-                  <div className="border-t border-eco-border pt-4">
-                    <p className="text-eco-text font-semibold text-sm">{t.nombre}</p>
-                    <p className="text-eco-text-muted text-xs mt-0.5">{t.localidad} · {t.producto}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      
 
       {/* ═══════════════════════════════════════════
           POR QUÉ ELEGIRNOS

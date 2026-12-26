@@ -16,7 +16,7 @@ interface Slide {
   acento: 'teal' | 'green' | 'blue'
 }
 
-const WA = 'https://wa.me/5491126036495?text='
+const WA = 'https://wa.me/5491168733406?text='
 
 const SLIDES: Slide[] = [
   {

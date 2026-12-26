@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { MapPin, X, Search } from 'lucide-react'
-import { CIUDADES, saveUbicacion, getUbicacion } from '@/lib/flete'
+import { CIUDADES, saveUbicacion, getUbicacion, saleDeLules } from '@/lib/flete'
 
 export default function LocationModal() {
   const [open, setOpen]   = useState(false)
@@ -31,7 +31,7 @@ export default function LocationModal() {
     : []
 
   const handleSelect = (c: typeof CIUDADES[0]) => {
-    saveUbicacion({ ciudad: `${c.nombre}, ${c.provincia}`, km: c.km })
+    saveUbicacion({ ciudad: `${c.nombre}, ${c.provincia}`, km: c.km, consultar: saleDeLules(c.provincia) })
     window.dispatchEvent(new Event('ecofiver-location-change'))
     setOpen(false)
   }
@@ -90,7 +90,7 @@ export default function LocationModal() {
                     <span className="text-eco-text-muted text-xs ml-2">{c.provincia}</span>
                   </div>
                   <span className="text-eco-text-muted text-xs flex-shrink-0 ml-2">
-                    {c.km === 0 ? 'Fábrica' : `~${c.km} km`}
+                    {c.km === 0 ? 'Fábrica' : saleDeLules(c.provincia) ? 'Desde Lules o Zárate' : `~${c.km} km`}
                   </span>
                 </button>
               ))}

@@ -1,7 +1,7 @@
 const VENDEDORES = {
-  stefania: process.env.WA_STEFANIA || '5491126036495',
-  hernan: process.env.WA_HERNAN || '5491126036495',
-  daniel: process.env.WA_DANIEL || '5491126036495',
+  stefania: '5491168733406',
+  hernan: '5491168733406',
+  daniel: '5491168733406',
 }
 
 export function getVendedorPorProducto(producto: string): keyof typeof VENDEDORES {

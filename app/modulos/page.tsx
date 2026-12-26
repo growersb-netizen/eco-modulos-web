@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
 }
 
-const WA_MODULOS = 'https://wa.me/5491126036495?text=' + encodeURIComponent('Hola, quiero reservar un módulo. ¿Cuál es la disponibilidad para instalación?')
+const WA_MODULOS = 'https://wa.me/5491168733406?text=' + encodeURIComponent('Hola, quiero reservar un módulo. ¿Cuál es la disponibilidad para instalación?')
 
 const SLIDES: PageSlide[] = [
   {
@@ -194,7 +194,7 @@ export default async function ModulosPage() {
                   ))}
                 </ul>
                 <a
-                  href={'https://wa.me/5491126036495?text=' + encodeURIComponent(`Hola, me interesa la vivienda Wood Frame de ${m2} m² en cuotas`)}
+                  href={'https://wa.me/5491168733406?text=' + encodeURIComponent(`Hola, me interesa la vivienda Wood Frame de ${m2} m² en cuotas`)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-auto flex items-center justify-center gap-2 bg-eco-green hover:bg-eco-green-light text-white font-bold px-4 py-3 rounded-xl transition-all"

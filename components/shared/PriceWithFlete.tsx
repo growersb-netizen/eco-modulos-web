@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import { MapPin, Clock, CheckCircle } from 'lucide-react'
 import Link from 'next/link'
 import { formatPeso } from '@/lib/utils'
-import { getUbicacion, calcularFlete, clearUbicacion, type TipoProducto, type UbicacionGuardada } from '@/lib/flete'
+import { getUbicacion, calcularFlete, clearUbicacion, ubicacionConFlete, type TipoProducto, type UbicacionGuardada } from '@/lib/flete'
 
 function getMsUntilMidnight(): number {
   const now = new Date()
@@ -37,10 +37,16 @@ interface Props {
 export default function PriceWithFlete({ precioContado, tipoProducto, incluidos, precioLista }: Props) {
   const esModulo = tipoProducto === 'modulo' || tipoProducto === 'modulo_18'
   const [ubicacion, setUbicacion] = useState<UbicacionGuardada | null>(null)
+  const [ciudadNorte, setCiudadNorte] = useState<string | null>(null)
 
   useEffect(() => {
-    setUbicacion(getUbicacion())
-    const handler = () => setUbicacion(getUbicacion())
+    const leer = () => {
+      const u = getUbicacion()
+      setUbicacion(ubicacionConFlete(u))
+      setCiudadNorte(u && !ubicacionConFlete(u) ? u.ciudad : null)
+    }
+    leer()
+    const handler = leer
     window.addEventListener('ecofiver-location-change', handler)
     return () => window.removeEventListener('ecofiver-location-change', handler)
   }, [])
@@ -96,13 +102,25 @@ export default function PriceWithFlete({ precioContado, tipoProducto, incluidos,
             <p className="text-4xl font-extrabold text-eco-green leading-none" style={{ fontFamily: 'var(--font-display)' }}>
               {formatPeso(precioContado)}
             </p>
-            <button
-              onClick={handleSetCity}
-              className="flex items-center gap-1 text-eco-teal text-xs mt-2 hover:text-eco-teal-light transition-colors"
-            >
-              <MapPin className="w-3 h-3" />
-              <span className="underline">Ingresá tu localidad para ver el precio personalizado →</span>
-            </button>
+            {ciudadNorte ? (
+              <div className="text-eco-text-muted text-xs mt-2 space-y-1">
+                <p>
+                  Para {ciudadNorte}, el traslado sale de nuestra planta de Zárate o de nuestro centro de distribución de Lules (Tucumán), el que te quede más cerca. Te lo cotizamos por WhatsApp.
+                </p>
+                <button onClick={handleCambiar} className="flex items-center gap-1 hover:text-eco-teal transition-colors">
+                  <MapPin className="w-3 h-3" />
+                  <span className="underline">cambiar ciudad</span>
+                </button>
+              </div>
+            ) : (
+              <button
+                onClick={handleSetCity}
+                className="flex items-center gap-1 text-eco-teal text-xs mt-2 hover:text-eco-teal-light transition-colors"
+              >
+                <MapPin className="w-3 h-3" />
+                <span className="underline">Ingresá tu localidad para ver el precio personalizado →</span>
+              </button>
+            )}
           </>
         )}
         {esModulo ? (
@@ -141,7 +159,7 @@ export default function PriceWithFlete({ precioContado, tipoProducto, incluidos,
           <div className="flex items-start gap-2">
             <CheckCircle className="w-4 h-4 text-eco-green flex-shrink-0 mt-0.5" />
             <span className="text-eco-text text-sm font-semibold">
-              {ubicacion ? `Envío a domicilio incluido (${ubicacion.ciudad})` : 'Envío a domicilio incluido al precio'}
+              {ubicacion ? `Envío a domicilio incluido (${ubicacion.ciudad})` : ciudadNorte ? 'Traslado desde Zárate o Lules, el más cercano a tu localidad' : 'Envío a domicilio incluido al precio'}
             </span>
           </div>
         </div>
